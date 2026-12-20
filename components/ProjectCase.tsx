@@ -23,7 +23,7 @@ const MAIN_TOOLS = 4;
 export default function ProjectCase({ p }: { p: Project }) {
   const chart = p.imageFit === "contain";
   return (
-    <article className="card" id={p.id}>
+    <article className="card" id={p.id} data-tags={p.tags.join(" ")}>
       {p.image && (
         <div className={`card-img${chart ? " contain" : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

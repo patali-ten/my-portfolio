@@ -69,6 +69,8 @@ export default function ToolOrbit() {
   const light = (ids: string[], on: boolean) => cards(ids).forEach((c) => c.classList.toggle("hl", on));
 
   const go = (ids: string[]) => {
+    // if a filter chip has hidden the card, the filter switches back to All first (ProjectFilter.tsx)
+    document.dispatchEvent(new CustomEvent("work:reveal", { detail: ids }));
     const all = cards(ids);
     if (!all.length) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

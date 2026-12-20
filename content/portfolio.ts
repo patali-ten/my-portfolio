@@ -35,6 +35,7 @@ export type Project = {
   title: string;
   short?: string; // short name used where skills link to the project
   description: string; // what it is, in two short sentences (shown on the card)
+  tags: string[]; // ids from workFilters below: which filter chips show this project
   approach: string[];
   metric: Metric;
   stack: string[];
@@ -43,6 +44,14 @@ export type Project = {
   links: { repo?: string; demo?: string };
 };
 
+// The filter chips above Selected work. A project shows under every chip whose id is in its tags.
+export const workFilters: { id: string; label: string }[] = [
+  { id: "ai", label: "AI & agents" },
+  { id: "ml", label: "Machine learning" },
+  { id: "bi", label: "Data analytics & BI" },
+  { id: "web", label: "Full-stack apps" },
+];
+
 // Order: end-to-end first, then classic ML, then statistics / BI.
 export const projects: Project[] = [
   {
@@ -50,6 +59,7 @@ export const projects: Project[] = [
     title: "CareerIQ: AI Career Intelligence Assistant",
     short: "CareerIQ",
     description: "An AI career assistant that compares your CV with a job description through a 6-agent CrewAI pipeline. One request returns a match score, skill gaps, a learning roadmap, a cover-letter PDF and a voice mock interview.",
+    tags: ["ai", "web"],
     approach: [
       "6-agent CrewAI pipeline on Gemini behind one FastAPI endpoint",
       "RAG over ChromaDB with Gemini embeddings for learning-resource recommendations",
@@ -70,6 +80,7 @@ export const projects: Project[] = [
     title: "FoodWise AI: Multi-Agent Recipe & Nutrition Assistant",
     short: "FoodWise AI",
     description: "A multi-agent recipe and nutrition assistant. Ask in plain English, like \u201chigh-protein dinner under 500 calories, no dairy\u201d, and four agents return ranked recipes, each with a plain-language reason.",
+    tags: ["ai", "web"],
     approach: [
       "My part: the orchestrator, the Recommendation Agent and the frontend",
       "FastAPI orchestrator routing async calls between the four agents through shared Pydantic schemas",
@@ -92,6 +103,7 @@ export const projects: Project[] = [
     title: "Smart Campus Operations Hub: Campus Booking & Maintenance Platform",
     short: "Smart Campus",
     description: "A role-based platform where students, staff, admins and technicians book campus facilities, report faults and track the fix. Booking with conflict checks, ticketing with image evidence and live notifications, behind Google sign-in and a dashboard for each role.",
+    tags: ["web"],
     approach: [
       "Spring Boot REST API (controller, service, repository) on MySQL",
       "React + Vite + Tailwind front end with a dashboard for each role",
@@ -111,6 +123,7 @@ export const projects: Project[] = [
     title: "Airbnb Price-Category Classification (NYC)",
     short: "Airbnb pricing",
     description: "Predicts whether an NYC Airbnb listing is Low, Medium or High priced from 58 listing features, with price kept out to avoid leakage. The final tuned Random Forest reached 0.83 macro F1; the score below is my tuned Decision Tree.",
+    tags: ["ml"],
     approach: [
       "Led the EDA setup (shape, types, duplicates, missing values) and removed identifier, empty and price-leakage columns",
       "Decision Tree with a stratified 80/20 split and GridSearchCV (5-fold, scored on macro F1, training data only)",
@@ -128,6 +141,7 @@ export const projects: Project[] = [
     title: "Car Sales Data Warehouse & BI Solution",
     short: "Car Sales BI",
     description: "An end-to-end data warehouse on SQL Server for 100,000 car sales: loaded with SSIS into a star schema, explored in an SSAS cube, and presented in 4 interactive Power BI dashboards.",
+    tags: ["bi"],
     approach: [
       "ETL pipelines in SSIS into SQL Server",
       "SSAS cubes for OLAP: slice, dice, roll-up, drill-down and pivot",
@@ -148,6 +162,7 @@ export const projects: Project[] = [
     title: "Employee Attrition Statistical Analysis",
     short: "HR attrition",
     description: "Analysed the IBM HR dataset (1,470 employees) with descriptive, inferential and predictive methods to find what drives attrition. Overtime, low engagement and low belonging came out on top.",
+    tags: ["ml", "bi"],
     approach: [
       "Descriptive, inferential and predictive analysis",
       "Pearson correlation and t-tests (p < 0.001)",

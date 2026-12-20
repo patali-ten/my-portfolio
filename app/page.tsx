@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import ProjectCase from "@/components/ProjectCase";
 import CardsMotion from "@/components/CardsMotion";
 import NavSpy from "@/components/NavSpy";
+import ProjectFilter from "@/components/ProjectFilter";
 import ThemeToggle from "@/components/ThemeToggle";
 import ContactForm from "@/components/ContactForm";
 import SocialIcon, { SOCIAL_LABEL } from "@/components/SocialIcon";
@@ -53,6 +54,7 @@ export default function Home() {
               </a>
             </div>
             <CardsMotion />
+            <ProjectFilter />
             <div className="cards">
                 {projects.map((p) => <ProjectCase key={p.id} p={p} />)}
             </div>
