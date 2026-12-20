@@ -138,7 +138,7 @@ export const projects: Project[] = [
       value: 3.0,
       display: "$3.0bn",
     },
-    stack: ["Python", "SQL Server", "SSIS", "SSAS", "Power BI"],
+    stack: ["SQL Server", "SSIS", "SSAS", "Power BI"],
     image: "/projects/carsales-dw.webp",
     imageFit: "contain",
     links: { repo: "https://github.com/patali-ten/CarSales-DataWarehouse-BI" },
