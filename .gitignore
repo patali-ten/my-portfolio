@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.vercel
+.env*
+*.tsbuildinfo
+next-env.d.ts
+
+# private notes and old image copies
+source/cv-notes.docx
+source/character_before_*/
+# redesign backups and screenshots
+.hallmark/
+# local Claude settings
+.claude/settings.local.json
