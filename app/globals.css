@@ -24,6 +24,8 @@
   --paper-2: #ebe3f0;       /* the band behind Work and Path */
   --surface: #fbf8fd;       /* cards, lifted off the band */
   --surface-hover: #f1eaf5; /* a card under the pointer, a shade deeper */
+  --tab-on: color-mix(in srgb, var(--accent) 11%, transparent);    /* the chosen journey tab: a plum tint, darker than the band */
+  --tab-hover: color-mix(in srgb, var(--accent) 5%, transparent);
   --ink: #1a1320;
   --ink-2: #5a5065;
   --line: #ddd2e3;
@@ -34,6 +36,14 @@
   --heading: #3d2363;
   --chip-on: #3d2363;
   --chip-on-ink: #f6effa;
+  /* toolkit: category notes and method tags, darker than ink-2 but lighter than ink */
+  --muted-strong: #463c53;
+  /* tool chips carry a firm edge; method tags a faint one, so the logos lead */
+  --chip-edge: #cdbfd8;
+  --tag-edge: rgba(90, 80, 101, 0.16);
+  /* the skill popover lifts off the page; the phone sheet dims what is behind it */
+  --pop-shadow: rgba(40, 20, 60, 0.22);
+  --scrim: rgba(26, 19, 32, 0.35);
   --focus: #6b3fa0;
   --chart-paper: #fdfcfe;   /* behind charts drawn on white */
   /* the hero's "Say hi" pill: dark plum in light mode, light in dark mode so it still stands out */
@@ -73,6 +83,8 @@
   --paper-2: #1b1424;
   --surface: #251c30;
   --surface-hover: #1e1628;
+  --tab-on: color-mix(in srgb, var(--accent) 15%, transparent);    /* the chosen journey tab: a plum tint, lighter than the band */
+  --tab-hover: color-mix(in srgb, var(--accent) 7%, transparent);
   --ink: #f0e9f5;
   --ink-2: #b2a6be;
   --line: #33283f;
@@ -82,6 +94,11 @@
   --heading: var(--ink);
   --chip-on: var(--pill-bg);
   --chip-on-ink: var(--pill-ink);
+  --muted-strong: #cbc1d6;
+  --chip-edge: #44364f;
+  --tag-edge: rgba(178, 166, 190, 0.16);
+  --pop-shadow: rgba(0, 0, 0, 0.55);
+  --scrim: rgba(5, 2, 8, 0.6);
   --focus: #c4a1ff;
   --chart-paper: #fdfcfe;
   --pill-bg: #f0e9f5;
@@ -114,7 +131,6 @@
   /* one typeface across the whole site; roles differ by weight (400, 700, 800), not family */
   --serif: "Nunito Variable", system-ui, sans-serif;
   --sans: "Nunito Variable", system-ui, sans-serif;
-  --mono: "Nunito Variable", system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -200,8 +216,6 @@ body::before {
 .btn:hover { background: var(--accent); border-color: var(--accent); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn-ghost { background: transparent; color: var(--ink); }
-.btn-ghost:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
 /* the hero's pill: filled, rounded, mail icon before the words */
 .btn-pill { background: var(--pill-bg); color: var(--pill-ink); border-color: var(--pill-bg); padding: 0 var(--space-xl) 0 var(--space-lg); }
 .btn-pill:hover { background: var(--pill-hover); color: var(--pill-hover-ink); border-color: var(--pill-hover); }
@@ -289,7 +303,6 @@ body::before {
   flex-wrap: wrap; margin-bottom: var(--space-2xl);
 }
 .section-head h2 { max-width: 16ch; color: var(--heading); }
-.section-note { color: var(--ink-2); max-width: 34ch; }
 .more-link {
   display: inline-flex; align-items: center; gap: var(--space-xs);
   color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap;
@@ -356,31 +369,144 @@ body::before {
 .card-repo { display: inline-flex; align-items: center; gap: var(--space-xs); }
 .card-repo svg { width: 18px; height: 18px; }
 
-/* ── toolkit: rows parted by hairlines ───────────────── */
-.skill-rows { border-bottom: 1px solid var(--line); }
-.skill-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gap-columns); padding-block: var(--space-lg); border-top: 1px solid var(--line); }
-.skill-row h3 { font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.01em; }
-.skill-row ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
-.skill-row li { display: grid; gap: var(--space-3xs); }
-.skill-name { font-weight: 700; }
-.refs { font-size: var(--text-sm); color: var(--ink-2); }
-.ref { color: var(--accent); text-decoration: none; }
-.ref:hover { text-decoration: underline; }
-.ref:active { opacity: 0.7; }
+/* ── toolkit: one row per category, name on the left, skills on the right ── */
+.section-title { display: grid; gap: var(--space-xs); }
+.section-hint { color: var(--muted-strong); font-size: 1.0625rem; font-weight: 500; line-height: 1.5; }
+.toolkit { position: relative; }
+.kit-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-sm) var(--gap-columns); padding-block: 30px; }
+.kit-row:first-child { padding-top: 0; }
+.kit-row + .kit-row { border-top: 1px solid var(--line); }
+/* the name lines up with the middle of the first row of 40px chips */
+.kit-label { align-self: start; display: flex; align-items: center; min-height: 40px; }
+.kit-label h3 { max-width: none; font-size: 1.3125rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--heading); }
+.kit-skills { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px; }
+/* every chip is the same height; tools carry their logo */
+.skill {
+  display: inline-flex; align-items: center; gap: var(--space-xs); height: 40px;
+  padding: 0 14px 0 6px; border: 1px solid var(--chip-edge); border-radius: 10px;
+  background: var(--surface); color: var(--ink); white-space: nowrap;
+  font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.skill:hover { border-color: var(--field-edge); }
+.skill:active { opacity: 0.85; }
+.skill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.skill[aria-expanded="true"] { border-color: var(--accent); background: var(--surface-hover); }
+.skill-icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--paper); }
+.skill-icon img { width: 18px; height: 18px; }
+/* methods and concepts: the same height, quieter: no icon, an outline only, muted and a size smaller */
+.skill.tag { padding: 0 14px; background: transparent; color: var(--ink-2); border-color: var(--tag-edge); font-size: var(--text-xs); font-weight: 600; }
+.skill.tag:hover { color: var(--ink); border-color: var(--field-edge); }
+.skill.tag[aria-expanded="true"] { color: var(--ink); border-color: var(--accent); background: var(--surface-hover); }
 
-/* ── path: rows, then wins ───────────────────────────── */
-.timeline { border-bottom: 1px solid var(--line); }
-.timeline li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 8fr) minmax(0, 2fr); gap: var(--gap-columns); padding-block: var(--space-lg); border-top: 1px solid var(--line); }
-.when { display: flex; flex-direction: column; color: var(--ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-.timeline h3 { font-size: var(--text-lg); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
-.where { display: block; color: var(--ink-2); font-size: var(--text-md); font-weight: 400; letter-spacing: 0; margin-top: var(--space-3xs); }
-.timeline .details { margin-top: var(--space-xs); color: var(--ink-2); display: grid; gap: var(--space-2xs); }
-.tag { justify-self: end; font-size: var(--text-sm); color: var(--ink-2); }
-.wins-head { font-size: var(--text-title); font-weight: 700; margin: var(--space-2xl) 0 var(--space-lg); letter-spacing: -0.01em; }
+/* the evidence popover: floats over the grid, so opening it moves nothing */
+.skill-pop {
+  position: absolute; z-index: var(--z-dropdown); width: min(320px, 100%);
+  display: grid; gap: var(--space-xs); padding: var(--space-md);
+  background: var(--surface); color: var(--ink); border: 1px solid var(--field-edge); border-radius: 14px;
+  box-shadow: 0 12px 32px -12px var(--pop-shadow);
+  animation: pop-in 0.16s var(--ease-out) both;
+}
+.skill-pop:focus { outline: none; }
+.skill-pop:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px); } }
+.pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
+.pop-title { display: grid; gap: var(--space-3xs); }
+.pop-title strong { font-size: var(--text-md); }
+.pop-title span { font-size: var(--text-sm); color: var(--ink-2); }
+.pop-close {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -6px 0 0;
+  border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.pop-close:hover { background: var(--paper-2); color: var(--ink); }
+.pop-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.pop-label { font-size: var(--text-xs); color: var(--ink-2); margin-top: var(--space-2xs); }
+.pop-list { display: grid; gap: var(--space-3xs); }
+.pop-list a, .pop-list span { display: inline-flex; align-items: center; gap: var(--space-2xs); padding-block: var(--space-3xs); font-weight: 700; }
+.pop-list a { color: var(--accent); text-decoration: none; }
+.pop-list a:hover { text-decoration: underline; }
+.pop-list a:active { opacity: 0.7; }
+.pop-list a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+/* phones: a bottom sheet over a dim scrim */
+.skill-pop.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; z-index: var(--z-modal);
+  padding: var(--space-lg) var(--space-lg) calc(var(--space-lg) + env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0; border-width: 1px 0 0; animation-name: sheet-in;
+}
+@keyframes sheet-in { from { transform: translateY(100%); } }
+.sheet-scrim { position: fixed; inset: 0; z-index: calc(var(--z-modal) - 1); background: var(--scrim); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* logos with a dark-mode version show the one that suits the theme */
+.icon-dark, [data-theme="dark"] .icon-light { display: none; }
+[data-theme="dark"] .icon-dark { display: block; }
+
+/* ── path: "Journey so far", a rail of tabs beside one panel (components/Journey.tsx) ── */
+.journey { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2xl); align-items: start; --ease-tab: cubic-bezier(0.645, 0.045, 0.355, 1); }
+/* the rail: a 2px track drawn as a background (so it stays one constant length), one plum indicator sliding over it */
+.j-tabs { position: relative; display: flex; flex-direction: column; padding-left: 2px; background: linear-gradient(var(--line), var(--line)) left top / 2px 100% no-repeat; }
+.j-tab {
+  appearance: none; border: 0; background-color: transparent; cursor: pointer; text-align: left; white-space: nowrap;
+  padding: 0.875em 1.75em; color: var(--ink-2); font: inherit; font-size: var(--text-md); font-weight: 600;
+  transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+@media (any-hover: hover) { .j-tab:hover { color: var(--accent); background-color: var(--tab-hover); } }
+.j-tab[aria-selected="true"] { color: var(--accent); background-color: var(--tab-on); }
+.j-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; transition: none; }
+/* 1px long, stretched with scale to the tab: transform only, so it slides instead of jumping */
+.j-indicator { position: absolute; left: 0; top: 0; width: 2px; height: 1px; background: var(--accent); transform-origin: 0 0; pointer-events: none; }
+.j-indicator.ready { transition: transform 250ms var(--ease-tab); }
+.j-panel { min-width: 0; border-radius: 4px; }
+.j-panel:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+.j-panel-head { font-size: var(--text-title); font-weight: 700; color: var(--heading); margin-bottom: var(--space-lg); }
+/* scripts on: one panel at a time, at its own height */
+.js .j-panel:not(.active) { display: none; }
+/* desktop: every panel in the same grid cell, only the active one visible, so the box keeps the tallest height
+   and nothing below moves when the tab changes */
+@media (min-width: 64rem) {
+  .js .j-panels { display: grid; }
+  .js .j-panel { grid-area: 1 / 1; }
+  .js .j-panel:not(.active) { display: block; visibility: hidden; }
+}
+.js .j-panel-head { display: none; }
+html:not(.js) .j-tabs { display: none; }
+html:not(.js) .journey { grid-template-columns: minmax(0, 1fr); }
+html:not(.js) .j-panel + .j-panel { margin-top: var(--space-2xl); }
+/* switching tabs: the lines of the new panel fade up one after another, 60ms apart */
+.js .j-panel.active .j-anim { animation: j-in 300ms var(--ease-out) both; animation-delay: calc(min(var(--i), 8) * 60ms); }
+@keyframes j-in { from { opacity: 0; transform: translateY(10px); } }
+.j-list { display: grid; gap: var(--space-xl); max-width: 62rem; }
+.j-entry h3 { font-size: var(--text-xl); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--heading); max-width: 60ch; text-wrap: pretty; }
+.j-entry h3 a { color: inherit; }
+.j-org { display: block; margin-top: var(--space-2xs); color: var(--accent); font-size: var(--text-md); font-weight: 600; }
+.j-when { display: block; margin-top: var(--space-2xs); color: var(--ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.j-points { display: grid; gap: var(--space-xs); margin-top: var(--space-md); color: var(--ink-2); line-height: 1.65; max-width: 68ch; }
+.j-points li { position: relative; padding-left: var(--space-lg); }
+/* a small plum pointer marks each point */
+.j-points li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 8px; background: var(--accent); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (prefers-reduced-motion: reduce) {
+  .js .j-panel.active .j-anim { animation: none; }
+  .j-indicator.ready, .j-tab { transition: none; }
+}
 .wins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
 .wins li { display: grid; gap: var(--space-2xs); padding-top: var(--space-md); border-top: 1px solid var(--line); }
 .wins strong { font-weight: 700; }
 .wins span { color: var(--ink-2); font-size: var(--text-sm); }
+/* certifications: the issuer logo at toolkit size beside the text */
+.cert { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-sm); }
+.cert-logo { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--paper); border: 1px solid var(--chip-edge); }
+.cert-logo img { width: 18px; height: 18px; }
+/* no logo yet: keep the space so every title lines up */
+.cert-logo.empty { background: none; border: 0; }
+.cert-text { display: grid; gap: var(--space-2xs); min-width: 0; }
+.cert strong { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-xs); }
+.badge {
+  display: inline-block; padding: 1px var(--space-xs); border-radius: var(--radius-pill);
+  border: 1px solid var(--accent); color: var(--accent); background: transparent;
+  font-size: var(--text-xs); font-weight: 700; line-height: 1.5; white-space: nowrap;
+}
+.wins .badge { color: var(--accent); font-size: var(--text-xs); }
+.cert-items { display: grid; gap: var(--space-3xs); margin-top: var(--space-3xs); padding-left: 1.1em; list-style: disc; color: var(--ink-2); font-size: var(--text-sm); }
+.wins .cert-items li { display: list-item; padding: 0; border: 0; }
 
 /* ── contact: the closing band, deep plum in both themes ── */
 .close { background: var(--close-bg); color: var(--close-ink); border-top: 0; --focus: var(--close-focus); --line: var(--close-line); }
@@ -436,11 +562,13 @@ body::before {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-lg); gap: var(--space-xs); min-height: 0; }
   .hero-figure { order: -1; width: min(300px, 80vw); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .skill-row, .timeline li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
-  .skill-row ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .when { flex-direction: row; gap: var(--space-2xs); }
-  .when span + span::before { content: "to "; }
-  .tag { justify-self: start; }
+  /* the rail turns into one scrolling row of tabs above the panel */
+  .journey { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .j-tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; padding: 0 0 2px; background: linear-gradient(var(--line), var(--line)) left bottom / 100% 2px no-repeat; }
+  .j-tabs::-webkit-scrollbar { display: none; }
+  .j-tab { flex: none; padding: 0.875em 1.125em; }
+  .j-indicator { top: auto; bottom: 0; width: 1px; height: 2px; }
+  .j-entry h3 { font-size: var(--text-lg); }
   .wins { grid-template-columns: minmax(0, 1fr); }
   .close-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .nav-links { gap: var(--space-md); }
@@ -464,6 +592,12 @@ body::before {
 }
 
 /* phones: one card per row */
+/* under 768px the category name sits above its skills */
+@media (max-width: 47.99rem) {
+  .kit-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); padding-block: 24px; }
+  .kit-label { min-height: 0; }
+}
+
 @media (max-width: 40rem) {
   .cards { grid-template-columns: minmax(0, 1fr); }
 }
@@ -474,5 +608,6 @@ body::before {
   .card-approach summary svg { transition: none; }
   html { scroll-behavior: auto; }
   .caret { animation: none; }
+  .skill-pop { animation: none; }
   .js #top .enter, .js .card:not(.in), .js .ring, .js .tile { opacity: 1; transform: none; }
 }

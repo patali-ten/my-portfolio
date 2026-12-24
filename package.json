@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "slice": "node scripts/slice-sheet.mjs"
+    "start": "next start"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

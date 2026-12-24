@@ -10,6 +10,5 @@ A Next.js portfolio whose hero is a 3D you that turns to follow the cursor.
 ```
 npm install
 npm run dev                                   # http://localhost:3000
-npm run slice -- character_sheet.png --white-to-alpha 245   # your 9 poses
 npm run build
 ```

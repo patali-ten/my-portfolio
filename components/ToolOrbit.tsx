@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { orbit, projects, skills } from "@/content/portfolio";
+import { orbit, projects } from "@/content/portfolio";
+import { featuredIds, skills } from "@/content/skills";
 
 gsap.registerPlugin(useGSAP);
 
@@ -25,8 +26,7 @@ const at = (deg: number, rx: number, ry: number, rxRight = rx) => {
 const TILES = (() => {
   let phoneSlot = 0;
   return orbit.map((t, i) => {
-    const item = skills.flatMap((g) => g.items).find((s) => s.name === t.skill);
-    const ids = (item?.backedBy ?? []).filter((id) => projects.some((p) => p.id === id));
+    const ids = featuredIds(skills.find((s) => s.name === t.skill));
     const dAng = DESK[i % DESK.length];
     const pAng = t.phone ? PHONE[phoneSlot++ % PHONE.length] : 90;
     const [x, y] = at(dAng, 62, 47, 55);
@@ -191,7 +191,11 @@ export default function ToolOrbit() {
               onClick={() => onClick(i)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={t.icon} alt="" width={28} height={28} />
+              <img className={t.iconDark ? "icon-light" : undefined} src={t.icon} alt="" width={28} height={28} />
+              {t.iconDark && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="icon-dark" src={t.iconDark} alt="" width={28} height={28} />
+              )}
             </button>
             <span className="tile-tip" aria-hidden="true"><strong>{t.label}</strong><span>{t.used}</span></span>
           </li>

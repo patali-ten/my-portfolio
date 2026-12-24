@@ -11,7 +11,7 @@ export const profile = {
   shortName: "Patali",
   role: "Data Science undergraduate",
   tagline: "Curious by nature. A builder by habit. Always learning something new.",
-  bio: "I'm a Data Science undergraduate at SLIIT, exploring the intersection of machine learning, statistics, data engineering, and AI-powered applications. I enjoy diving into unfamiliar technologies, figuring out how things work, and turning what I learn into something tangible.",
+  bio: "I'm a Data Science undergraduate at SLIIT with an interest in machine learning, statistics, data engineering, and AI-powered applications. I enjoy exploring new technologies, figuring out how things work, and turning what I learn into something tangible. There's always something new I want to learn, experiment with, or build.",
   location: "All rights reserved",
   openTo: "Got a project in mind, a messy dataset, or an idea you want to test? Let's build something.",
   email: "patalitennakoon@gmail.com",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       "Live notifications with per-category preferences",
       "Pull-request workflow with GitHub Actions CI",
     ],
-    metric: { name: "modules, 3 user roles, built by a team of 4", value: 5 },
+    metric: { name: "modules, 3 user roles", value: 5 },
     stack: ["Java", "Spring Boot", "React", "MySQL", "Tailwind CSS"],
     image: "/projects/smart-campus.webp",
     links: { repo: "https://github.com/patali-ten/it3030-paf-2026-smart-campus-KND-08" },
@@ -182,103 +182,81 @@ export const projects: Project[] = [
   },
 ];
 
-// Only skills a project (or a role) actually shows. backedBy = project ids above.
-export const skills: { group: string; items: { name: string; backedBy?: string[] }[] }[] = [
-  {
-    group: "Languages & data",
-    items: [
-      { name: "Python", backedBy: ["careeriq", "foodwise", "airbnb", "carsales-dw"] },
-      { name: "SQL / SQL Server", backedBy: ["carsales-dw"] },
-      { name: "scikit-learn", backedBy: ["airbnb"] },
-      { name: "Jupyter", backedBy: ["hr-attrition"] },
-    ],
-  },
-  {
-    group: "ML & statistics",
-    items: [
-      { name: "Classification & tuning (GridSearchCV)", backedBy: ["airbnb"] },
-      { name: "Logistic regression", backedBy: ["hr-attrition"] },
-      { name: "Hypothesis testing & correlation", backedBy: ["hr-attrition"] },
-      { name: "Leakage prevention", backedBy: ["airbnb"] },
-      { name: "Evaluation (macro F1, AUC, recall)", backedBy: ["airbnb", "hr-attrition"] },
-    ],
-  },
-  {
-    group: "LLM & agent apps",
-    items: [
-      { name: "CrewAI multi-agent pipelines", backedBy: ["careeriq"] },
-      { name: "Gemini API & embeddings", backedBy: ["careeriq"] },
-      { name: "RAG with ChromaDB", backedBy: ["careeriq"] },
-      { name: "FastAPI", backedBy: ["careeriq", "foodwise"] },
-      { name: "Pydantic & Pytest", backedBy: ["foodwise"] },
-      { name: "Streamlit", backedBy: ["foodwise"] },
-    ],
-  },
-  {
-    group: "Web & backend",
-    items: [
-      { name: "Java", backedBy: ["smart-campus"] },
-      { name: "Spring Boot (REST APIs)", backedBy: ["smart-campus"] },
-      { name: "MySQL", backedBy: ["smart-campus"] },
-      { name: "React + Tailwind", backedBy: ["careeriq", "smart-campus"] },
-    ],
-  },
-  {
-    group: "Data warehousing & BI",
-    items: [
-      { name: "SSIS (ETL)", backedBy: ["carsales-dw"] },
-      { name: "SSAS / OLAP cubes", backedBy: ["carsales-dw"] },
-      { name: "Dimensional modelling (surrogate keys, SCD Type 2)", backedBy: ["carsales-dw"] },
-      { name: "Power BI", backedBy: ["carsales-dw"] },
-    ],
-  },
-  {
-    group: "Working with people",
-    items: [
-      { name: "Mentoring & leading campaigns (AIESEC)" },
-      { name: "Hackathon teamwork (Agentrix '26 top 10)" },
-    ],
-  },
-];
+// The toolkit (skills, categories, where each was used) lives in content/skills.ts.
 
-export const timeline: { when: string; what: string; where: string; detail: string; type: "education" | "experience" | "leadership" }[] = [
+// "Journey so far" is split into tabs, in this order. experience, leadership and education list the timeline
+// entries of that type; certifications lists `certifications`; highlights lists `achievements` (and `writing`, once filled).
+// A tab with nothing in it is left out. In timeline and achievements, " · " in a detail splits it into bullet points.
+export const journeyTabs = [
+  { id: "experience", label: "Experience" },
+  { id: "leadership", label: "Leadership & involvement" },
+  { id: "education", label: "Education" },
+  { id: "certifications", label: "Certifications" },
+  { id: "highlights", label: "Highlights" },
+] as const;
+
+// role: line 1 of the heading; organisation: line 2, in plum; when: line 3. detail: the bullet points.
+export const timeline: { when: string; role: string; organisation: string; detail: string; type: "education" | "experience" | "leadership" }[] = [
   {
-    when: "Dec 2026 – Present",
-    what: "Solutions Engineer Intern",
-    where: "Lanka Education and Research Network (LEARN)",
-    detail: "[One outcome, once you have one]",
+    when: "Dec 2026 - Present",
+    role: "Solutions Engineer Intern",
+    organisation: "Lanka Education and Research Network (LEARN)",
+    detail: "Analysing network and service usage data for Sri Lanka's national research and education network, and building reports and dashboards that turn it into insights for decision-making.",
     type: "experience",
   },
   {
     when: "2024 – Present",
-    what: "BSc (Hons) in Information Technology, specialising in Data Science",
-    where: "SLIIT, Kandy",
+    role: "BSc (Hons) in Information Technology, specialising in Data Science",
+    organisation: "Sri Lanka Institute of Information Technology (SLIIT)",
     detail: "CGPA 3.72 · Modules: Machine Learning and Optimization Methods, Data Warehousing, Information Retrieval and Web Analytics, Massive Data Processing and Cloud Computing, Database Systems and Data-driven Applications",
     type: "education",
   },
   {
     when: "Mar 2025 – Jul 2026",
-    what: "Manager, Outgoing Global Volunteering",
-    where: "AIESEC in SLIIT Kandy Uni",
+    role: "Manager, Outgoing Global Volunteering",
+    organisation: "AIESEC in SLIIT Kandy Uni",
     detail: "Mentored students and led recruitment campaigns that raised student engagement and programme participation.",
     type: "leadership",
   },
   {
     when: "2020 – 2022",
-    what: "GCE Advanced Level, Physical Science stream",
-    where: "Mahamaya Girls' College, Kandy",
-    detail: "",
+    role: "GCE Advanced Level",
+    organisation: "Mahamaya Girls' College, Kandy",
+    detail: "Physical Science stream · Member, Senior Science Society",
     type: "education",
   },
 ];
 
 export const achievements: { title: string; detail: string; link?: string }[] = [
-  { title: "Agentrix '26", detail: "12-hour all-island inter-university hackathon organized by the University of Ruhuna. Our team of 5 built a multi-agent app that helps tourists and ends up on the top 10 teams." },
+  { title: "Agentrix '26", detail: "12-hour all-island inter-university hackathon organized by the University of Ruhuna. Our team of 5 built a multi-agent app that helps tourists and finished in the top 10." },
   { title: "Innohack 2026", detail: "12-hour inter-university agentic-AI integration hackathon, SLIIT Kandy Uni." },
-  { title: "Dean's List Awards ×4", detail: "SLIIT · Year 1 (both semesters), Year 2 Semester 1, Year 3 Semester 2" },
-  { title: "AI/ML Engineer (Stage 1)", detail: "SLIIT" },
-  { title: "Python for Data Science, AI, and Development", detail: "IBM" },
-  { title: "MongoDB Data Modeling Path v1", detail: "MongoDB" },
+  { title: "Dean's List Awards ×4", detail: "SLIIT: Year 1 (both semesters), Year 2 Semester 1, Year 3 Semester 2" },
+];
+
+// Certifications & learning, the Certifications tab of the journey. status "in-progress" adds a small badge.
+// icon: the issuer logo in public/tools (iconDark: a lighter one for dark mode). items: modules, one per line.
+export type Certification = {
+  title: string;
+  issuer: string;
+  icon?: string;
+  iconDark?: string;
+  status?: "in-progress";
+  items?: string[];
+  link?: string;
+};
+
+export const certifications: Certification[] = [
+  { title: "AWS SimuLearn: Cloud Practitioner", issuer: "AWS", icon: "/tools/amazonwebservices.svg", iconDark: "/tools/amazonwebservices-dark.svg", status: "in-progress" },
+  { title: "Getting Started with AWS Cloud Essentials", issuer: "AWS", icon: "/tools/amazonwebservices.svg", iconDark: "/tools/amazonwebservices-dark.svg" },
+  {
+    title: "Microsoft Learn: Azure fundamentals modules",
+    issuer: "Microsoft",
+    icon: "/tools/azure.svg",
+    items: ["Introduction to Azure virtual machines", "Configure virtual networks", "Add and size disks in Azure virtual machines"],
+  },
+  { title: "AI/ML Engineer (Stage 1)", issuer: "SLIIT", icon: "/tools/sliit-crest.png" },
+  { title: "Python for Data Science, AI, and Development", issuer: "IBM", icon: "/tools/ibm.svg", iconDark: "/tools/ibm-dark.svg" },
+  { title: "MongoDB Data Modeling Path v1", issuer: "MongoDB", icon: "/tools/mongodb.svg" },
 ];
 
 export const writing: { title: string; link: string; blurb: string }[] = [
@@ -286,17 +264,18 @@ export const writing: { title: string; link: string; blurb: string }[] = [
 ];
 
 /** true once a value has been filled in (no [placeholder] brackets left) */
-// Tools shown as tiles orbiting the hero portrait. `skill` must match a skills item name exactly:
+// Tools shown as tiles orbiting the hero portrait. `skill` must match a skill name in content/skills.ts exactly:
 // its backedBy list drives the "used in N projects" label and which project cards light up.
 // `phone: true` keeps the tile on small screens (4 of them: there is no clear spot for more).
-export const orbit: { skill: string; label: string; icon: string; phone?: boolean }[] = [
+// iconDark: a lighter version of the logo for dark mode, when the official colours are too faint on dark tiles
+export const orbit: { skill: string; label: string; icon: string; iconDark?: string; phone?: boolean }[] = [
   { skill: "Python", label: "Python", icon: "/tools/python.svg", phone: true },
-  { skill: "SQL / SQL Server", label: "SQL Server", icon: "/tools/sqlserver.svg", phone: true },
+  { skill: "SQL Server", label: "SQL Server", icon: "/tools/sqlserver.svg", phone: true },
   { skill: "FastAPI", label: "FastAPI", icon: "/tools/fastapi.svg", phone: true },
   { skill: "scikit-learn", label: "scikit-learn", icon: "/tools/scikitlearn.svg", phone: true },
-  { skill: "Jupyter", label: "Jupyter", icon: "/tools/jupyter.svg" },
+  { skill: "Java", label: "Java", icon: "/tools/java.svg", iconDark: "/tools/java-dark.svg" },
   { skill: "Streamlit", label: "Streamlit", icon: "/tools/streamlit.svg" },
-  { skill: "React + Tailwind", label: "React", icon: "/tools/react.svg" },
+  { skill: "React", label: "React", icon: "/tools/react.svg" },
   { skill: "Power BI", label: "Power BI", icon: "/tools/powerbi.svg" },
 ];
 
