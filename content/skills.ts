@@ -26,7 +26,11 @@ export const categories = [
   { id: "bi", label: "Data & BI" },
 ] as const;
 
-export const toolkitHint = "Click any skill to see where I used it.";
+// The line under the heading: "hover" on a mouse or trackpad, "touch" on phones and tablets
+export const toolkitHint = {
+  hover: "Hover a skill to see where I used it, or pick a project to see its stack.",
+  touch: "Tap a skill to see where I used it, or pick a project to see its stack.",
+};
 export type CategoryId = (typeof categories)[number]["id"];
 
 /** A project card in Selected work, by its id in portfolio.ts. */
@@ -85,6 +89,19 @@ export const skills: Skill[] = [
   { name: "SSAS / OLAP cubes", category: "bi", projects: [featured("carsales-dw")] },
   { name: "Dimensional modelling", detail: "Star schema, surrogate keys, SCD Type 2", category: "bi", projects: [featured("carsales-dw")] },
 ];
+
+/** Every project named in the skills above, once each: Selected-work cards first (in their order on the
+ *  page), then GitHub-only ones in the order they first appear. Feeds the "View by project" row. */
+export const skillProjects: SkillProject[] = (() => {
+  const seen = new Map<string, SkillProject>();
+  for (const s of skills) for (const p of s.projects) if (!seen.has(p.name)) seen.set(p.name, p);
+  const all = [...seen.values()];
+  const rank = (p: SkillProject) => projects.findIndex((x) => `#${x.id}` === p.href);
+  return [
+    ...all.filter((p) => p.type === "featured").sort((a, b) => rank(a) - rank(b)),
+    ...all.filter((p) => p.type === "github"),
+  ];
+})();
 
 /** The project-card ids a skill is used in (for the hero orbit). */
 export const featuredIds = (s?: Skill) =>

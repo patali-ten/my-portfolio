@@ -5,7 +5,6 @@ import NavSpy from "@/components/NavSpy";
 import ProjectFilter from "@/components/ProjectFilter";
 import Toolkit from "@/components/Toolkit";
 import Journey from "@/components/Journey";
-import { toolkitHint } from "@/content/skills";
 import ThemeToggle from "@/components/ThemeToggle";
 import ContactForm from "@/components/ContactForm";
 import SocialIcon, { SOCIAL_LABEL } from "@/components/SocialIcon";
@@ -61,13 +60,7 @@ export default function Home() {
 
         <section id="skills" className="section">
           <div className="container">
-            <div className="section-head">
-              <div className="section-title">
-                <h2>Technical Toolkit</h2>
-                <p className="section-hint">{toolkitHint}</p>
-              </div>
-            </div>
-            <Toolkit />
+            <Toolkit heading="Technical Toolkit" />
           </div>
         </section>
 
@@ -76,7 +69,7 @@ export default function Home() {
             <div className="section-head">
               <h2>Journey so far</h2>
             </div>
-            <Journey />
+            <Journey builtAt={Date.now()} />
           </div>
         </section>
 

@@ -26,6 +26,13 @@
   --surface-hover: #f1eaf5; /* a card under the pointer, a shade deeper */
   --tab-on: color-mix(in srgb, var(--accent) 11%, transparent);    /* the chosen journey tab: a plum tint, darker than the band */
   --tab-hover: color-mix(in srgb, var(--accent) 5%, transparent);
+  --now: #1f8a4c;           /* the "Now" dot on current entries */
+  --now-ink: #17703d;       /* the word "Now" beside it */
+  --pill-on: var(--accent);  /* the open tab's pills on the journey time strip, with white labels */
+  --pill-on-ink: #ffffff;
+  --pill-off: color-mix(in srgb, var(--accent) 12%, transparent);  /* the other pills: a soft plum tint */
+  --pill-glow: color-mix(in srgb, var(--accent) 30%, transparent);
+  --today: color-mix(in srgb, var(--accent) 80%, var(--ink-2));
   --ink: #1a1320;
   --ink-2: #5a5065;
   --line: #ddd2e3;
@@ -85,6 +92,13 @@
   --surface-hover: #1e1628;
   --tab-on: color-mix(in srgb, var(--accent) 15%, transparent);    /* the chosen journey tab: a plum tint, lighter than the band */
   --tab-hover: color-mix(in srgb, var(--accent) 7%, transparent);
+  --now: #4ade80;
+  --now-ink: #86e3a8;
+  --pill-on: #7444b8;       /* a deeper plum than the dark accent, so white labels stay readable */
+  --pill-on-ink: #ffffff;
+  --pill-off: color-mix(in srgb, var(--accent) 14%, transparent);
+  --pill-glow: color-mix(in srgb, #9b6ddb 35%, transparent);
+  --today: color-mix(in srgb, var(--accent) 80%, var(--ink-2));
   --ink: #f0e9f5;
   --ink-2: #b2a6be;
   --line: #33283f;
@@ -386,9 +400,16 @@ body::before {
   padding: 0 14px 0 6px; border: 1px solid var(--chip-edge); border-radius: 10px;
   background: var(--surface); color: var(--ink); white-space: nowrap;
   font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer;
-  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out),
+    transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out), opacity 200ms var(--ease-out);
 }
-.skill:hover { border-color: var(--field-edge); }
+/* hover (mouse) or keyboard focus: a small lift, a plum edge and a soft plum shadow; methods do it more quietly */
+@media (hover: hover) {
+  .skill:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 16px -6px var(--pill-glow); }
+  .skill.tag:hover { transform: translateY(-1px); color: var(--ink); border-color: color-mix(in srgb, var(--accent) 60%, var(--tag-edge)); box-shadow: 0 4px 10px -6px var(--pill-glow); }
+}
+.skill:focus-visible { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 16px -6px var(--pill-glow); }
+.skill.tag:focus-visible { transform: translateY(-1px); color: var(--ink); box-shadow: 0 4px 10px -6px var(--pill-glow); }
 .skill:active { opacity: 0.85; }
 .skill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .skill[aria-expanded="true"] { border-color: var(--accent); background: var(--surface-hover); }
@@ -396,8 +417,33 @@ body::before {
 .skill-icon img { width: 18px; height: 18px; }
 /* methods and concepts: the same height, quieter: no icon, an outline only, muted and a size smaller */
 .skill.tag { padding: 0 14px; background: transparent; color: var(--ink-2); border-color: var(--tag-edge); font-size: var(--text-xs); font-weight: 600; }
-.skill.tag:hover { color: var(--ink); border-color: var(--field-edge); }
 .skill.tag[aria-expanded="true"] { color: var(--ink); border-color: var(--accent); background: var(--surface-hover); }
+
+/* the hint names the gesture the device has */
+.hint-touch { display: none; }
+@media (hover: none) { .hint-hover { display: none; } .hint-touch { display: inline; } }
+
+/* "View by project": quiet text buttons under the hint */
+.toolkit .section-title { flex: 1 1 auto; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.kit-lens { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px var(--space-2xs); margin-top: var(--space-2xs); }
+.kit-lens-label { flex: none; color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; }
+.kit-lens ul { flex: 1 1 0; display: flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
+.lens-btn {
+  padding: 6px 8px; border: 0; border-radius: 6px; background: none; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: var(--text-sm); font-weight: 700; color: var(--ink-2);
+  text-decoration: underline 2px transparent; text-underline-offset: 5px;
+  transition: color 150ms var(--ease-out), text-decoration-color 150ms var(--ease-out);
+}
+@media (hover: hover) { .lens-btn:hover { color: var(--accent); } }
+.lens-btn.on { color: var(--accent); text-decoration-color: currentColor; }
+.lens-btn:active { opacity: 0.7; }
+.lens-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+
+/* the lens on: chips the project used keep full strength and a plum edge; the rest, and empty rows, fade */
+.kit-label { transition: opacity 200ms var(--ease-out); }
+.toolkit[data-lens] .skill:not(.hit) { opacity: 0.3; }
+.toolkit[data-lens] .skill.hit { border-color: var(--accent); }
+.kit-row.miss .kit-label { opacity: 0.3; }
 
 /* the evidence popover: floats over the grid, so opening it moves nothing */
 .skill-pop {
@@ -475,8 +521,107 @@ html:not(.js) .j-panel + .j-panel { margin-top: var(--space-2xl); }
 .js .j-panel.active .j-anim { animation: j-in 300ms var(--ease-out) both; animation-delay: calc(min(var(--i), 8) * 60ms); }
 @keyframes j-in { from { opacity: 0; transform: translateY(10px); } }
 .j-list { display: grid; gap: var(--space-xl); max-width: 62rem; }
+/* an organisation logo beside the entry, in the same rounded square as the certificate logos, a size up (36px, not 28px) */
+.j-entry.has-logo { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.j-body { min-width: 0; }
+.j-logo { display: grid; place-items: center; width: 36px; height: 36px; margin-top: 1px; border-radius: 8px; background: var(--paper); border: 1px solid var(--chip-edge); }
+/* square crests fill 24px; wide wordmarks (LEARN, AIESEC) take the full width instead */
+.j-logo img { max-width: 32px; max-height: 24px; width: auto; height: auto; }
+/* a full-bleed logo (AIESEC): the image is the tile, its own colour edge to edge */
+.j-logo.fill { overflow: hidden; }
+.j-logo.fill img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
 .j-entry h3 { font-size: var(--text-xl); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--heading); max-width: 60ch; text-wrap: pretty; }
 .j-entry h3 a { color: inherit; }
+/* the content column: the time strip, the watermark year and the panels */
+.j-main { min-width: 0; }
+/* the panels box holds the watermark, so it sits behind the entries and never over the strip */
+.j-panels { position: relative; isolation: isolate; }
+
+/* time strip: every dated entry as a labelled pill on a year axis (components/TimeStrip.tsx) */
+.j-strip { position: relative; margin-bottom: var(--space-xl); padding-top: 22px; }
+.j-lanes { position: relative; }
+.j-pill {
+  position: absolute; height: 26px; min-width: 14px; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: var(--radius-pill); font: inherit; transition: transform 250ms var(--ease-out);
+}
+/* the fill is its own layer, so it can grow in from the left without touching the label or the lift */
+.j-pill-bg {
+  position: absolute; inset: 0; border-radius: inherit; background: var(--pill-off); transform-origin: left center;
+  transition: background-color 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+}
+.j-pill-label {
+  position: absolute; top: 50%; left: 6px; transform: translateY(-50%); width: max-content;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; pointer-events: none;
+  color: var(--ink-2); font-size: var(--text-xs); font-weight: 700; line-height: 1; transition: color 250ms var(--ease-out);
+}
+.j-pill:not(:has(.j-pill-logo)) .j-pill-label { left: 10px; }
+.j-pill-logo { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; overflow: hidden; background: var(--paper); flex: none; }
+.j-pill-logo img { max-width: 14px; max-height: 14px; width: auto; height: auto; }
+/* too narrow for its label: the label sits beside the pill instead, or is left out (the tooltip still names it) */
+.j-pill.fit-right .j-pill-label { left: calc(100% + 6px); }
+.j-pill.fit-left .j-pill-label { left: auto; right: calc(100% + 6px); }
+.j-pill.fit-none .j-pill-label { visibility: hidden; }
+/* the open tab: solid plum, white label, a soft plum glow and a small lift */
+.j-pill.on .j-pill-bg { background: var(--pill-on); box-shadow: 0 4px 14px var(--pill-glow); }
+.j-pill.on.fit-in .j-pill-label { color: var(--pill-on-ink); }
+.j-pill.on:not(.fit-in) .j-pill-label { color: var(--accent); }
+.j-pill.on, .j-pill.lit { transform: translateY(-2px); }
+.j-pill.lit .j-pill-bg { box-shadow: 0 4px 14px var(--pill-glow); }
+@media (any-hover: hover) { .j-pill:hover { transform: translateY(-2px); } .j-pill:hover .j-pill-bg { box-shadow: 0 4px 14px var(--pill-glow); } }
+.j-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.j-tip {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5;
+  width: max-content; max-width: min(320px, 80vw); padding: var(--space-2xs) var(--space-xs); border-radius: 6px;
+  background: var(--ink); color: var(--paper); font-size: var(--text-xs); font-weight: 600; line-height: 1.4; text-align: left;
+  opacity: 0; pointer-events: none; transition: opacity 150ms var(--ease-out);
+}
+.j-pill[data-anchor="start"] .j-tip { left: 0; transform: none; }
+.j-pill[data-anchor="end"] .j-tip { left: auto; right: 0; transform: none; }
+.j-pill:hover .j-tip, .j-pill:focus-visible .j-tip { opacity: 1; }
+/* today: a thin dashed line through the lanes, labelled at the top */
+.j-today { position: absolute; top: -18px; bottom: -6px; width: 0; border-left: 1px dashed var(--today); pointer-events: none; }
+.j-today-label { position: absolute; top: -4px; left: 4px; color: var(--today); font-size: var(--text-xs); font-weight: 700; line-height: 1; white-space: nowrap; }
+.j-today[data-anchor="end"] .j-today-label { left: auto; right: 4px; }
+/* the year axis, below the pills and lighter than them */
+.j-axis { position: relative; height: 20px; margin-top: var(--space-sm); border-top: 1px solid var(--line); }
+.j-tick { position: absolute; top: 0; }
+.j-tick::before { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 3px; background: var(--line); }
+.j-tick span { position: absolute; top: 5px; left: 0; transform: translateX(-50%); color: var(--ink-2); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.j-tick[data-edge="start"] span { transform: none; }
+.j-tick[data-edge="end"] span { transform: translateX(-100%); }
+/* entrance, once the section is first in view: each pill grows from its left edge in date order, then today fades in */
+@media (prefers-reduced-motion: no-preference) {
+  .js .j-strip:not(.in) .j-pill-bg { transform: scaleX(0); }
+  .js .j-strip:not(.in) .j-pill-label, .js .j-strip:not(.in) .j-today { opacity: 0; }
+  .j-strip.in .j-pill-bg { animation: j-grow 600ms var(--ease-out) both; animation-delay: calc(var(--order) * 120ms); }
+  .j-strip.in .j-pill-label { animation: j-fade 300ms var(--ease-out) both; animation-delay: calc(var(--order) * 120ms + 450ms); }
+  .j-strip.in .j-today { animation: j-fade 400ms var(--ease-out) both; animation-delay: var(--today-delay); }
+}
+@keyframes j-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes j-fade { from { opacity: 0; } }
+/* an entry lit from its pill: a soft tint around it, drawn with a shadow so nothing moves */
+.j-entry { border-radius: 6px; transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+.j-entry:focus { outline: none; }
+.j-entry:focus-visible { outline: 2px solid var(--focus); outline-offset: 10px; }
+.j-entry.lit { background: var(--tab-hover); box-shadow: 0 0 0 10px var(--tab-hover); }
+
+.j-dur { color: var(--ink-2); }
+/* "Now": a green dot with a soft ring, on entries that run to the present */
+.j-now {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: var(--space-xs); padding: 0 var(--space-xs);
+  border: 1px solid var(--chip-edge); border-radius: var(--radius-pill);
+  color: var(--now-ink); font-size: var(--text-xs); font-weight: 700; line-height: 1.6; vertical-align: 1px;
+}
+.j-now-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--now); }
+.j-now-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--now); opacity: 0; }
+/* three soft pulses once the section is in view (and again when its tab is opened), then still: CLAUDE.md rule 1 */
+.journey.seen .j-panel.active .j-now-dot::after { animation: j-pulse 2.4s var(--ease-out) 3; }
+@keyframes j-pulse { from { transform: scale(1); opacity: 0.55; } to { transform: scale(2.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .j-now-dot::after { animation: none; opacity: 0; }
+  .j-pill, .j-pill-bg, .j-pill-label, .j-tip, .j-entry { transition: none; }
+  .journey.seen .j-panel.active .j-now-dot::after { animation: none; }
+}
 .j-org { display: block; margin-top: var(--space-2xs); color: var(--accent); font-size: var(--text-md); font-weight: 600; }
 .j-when { display: block; margin-top: var(--space-2xs); color: var(--ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .j-points { display: grid; gap: var(--space-xs); margin-top: var(--space-md); color: var(--ink-2); line-height: 1.65; max-width: 68ch; }
@@ -599,6 +744,12 @@ html:not(.js) .j-panel + .j-panel { margin-top: var(--space-2xl); }
 }
 
 @media (max-width: 40rem) {
+  /* phones: label every other year on the time strip */
+  .j-tick[data-odd] span { display: none; }
+  /* the project row scrolls sideways rather than wrapping */
+  .kit-lens { flex-wrap: nowrap; }
+  .kit-lens ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .kit-lens ul::-webkit-scrollbar { display: none; }
   .cards { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -609,5 +760,7 @@ html:not(.js) .j-panel + .j-panel { margin-top: var(--space-2xl); }
   html { scroll-behavior: auto; }
   .caret { animation: none; }
   .skill-pop { animation: none; }
+  /* no lift: just the colour change */
+  .skill, .skill:hover, .skill:focus-visible, .skill.tag:hover, .skill.tag:focus-visible { transform: none; }
   .js #top .enter, .js .card:not(.in), .js .ring, .js .tile { opacity: 1; transform: none; }
 }

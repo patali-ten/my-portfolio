@@ -5,8 +5,10 @@
 // One plum indicator slides to the chosen tab. All panels sit in one grid cell, the inactive ones hidden but still
 // taking space, so the box is always as tall as the tallest panel and nothing below moves when the tab changes.
 // Without scripts (no html.js) every panel shows, one after another, under its own name.
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { achievements, certifications, journeyTabs, timeline, writing } from "@/content/portfolio";
+import TimeStrip, { type StripEntry } from "./TimeStrip";
+import { duration, parseRange } from "./journeyDates";
 
 type TabId = (typeof journeyTabs)[number]["id"];
 
@@ -22,6 +24,19 @@ const filled: Record<TabId, boolean> = {
   highlights: achievements.length + writing.length > 0,
 };
 const tabs = journeyTabs.filter((t) => filled[t.id]);
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const tabLabel = (id: string) => journeyTabs.find((t) => t.id === id)?.label ?? id;
+
+const entryKey = (t: { role: string; organisation: string }) => `${t.role}|${t.organisation}`;
+
+// every dated entry, for the time strip (certifications and highlights carry no dates)
+const stripEntries: StripEntry[] = timeline.map((t) => ({
+  key: entryKey(t), tab: t.type, tabLabel: tabLabel(t.type), role: t.role, organisation: t.organisation, when: t.when,
+  label: t.shortLabel ?? t.organisation, logo: t.logo, logoDark: t.logoDark,
+}));
+
+/** links an entry in the content with its pill on the time strip: hover or focus one, the other lights up */
+type Link = { lit: string | null; light: (key: string | null) => void };
 
 /** each line of a panel fades up in turn: --i is its place in that order */
 function stagger() {
@@ -40,7 +55,7 @@ function renderPoints(text: string, anim: ReturnType<typeof stagger>) {
   );
 }
 
-function Panel({ id }: { id: TabId }) {
+function Panel({ id, now, link }: { id: TabId; now: Date; link: Link }) {
   const anim = stagger();
 
   if (id === "certifications") {
@@ -103,20 +118,78 @@ function Panel({ id }: { id: TabId }) {
   return (
     <ul className="j-list">
       {timeline.filter((t) => t.type === id).map((t) => (
-        <li key={`${t.role}|${t.organisation}`} className="j-entry">
-          {/* role, then organisation, then dates: three lines, no "@" */}
-          <h3 {...anim()}>{t.role}</h3>
-          <p {...anim()}><span className="j-org">{t.organisation}</span></p>
-          <p {...anim()}><span className="j-when">{span(t.when)}</span></p>
-          {renderPoints(t.detail, anim)}
+        <li
+          key={entryKey(t)}
+          id={`jentry-${slug(entryKey(t))}`}
+          className={["j-entry", t.logo && "has-logo", link.lit === entryKey(t) && "lit"].filter(Boolean).join(" ")}
+          tabIndex={-1}
+          onMouseEnter={() => link.light(entryKey(t))}
+          onMouseLeave={() => link.light(null)}
+          onFocus={() => link.light(entryKey(t))}
+          onBlur={() => link.light(null)}
+        >
+          {t.logo && (() => {
+            const a = anim();
+            // the organisation is named in the text beside it, so the logo is decoration for screen readers
+            return (
+              <span className={`j-logo${t.logoFill ? " fill" : ""} ${a.className}`} style={a.style} aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={t.logoDark ? "icon-light" : undefined} src={t.logo} alt="" loading="lazy" decoding="async" />
+                {t.logoDark && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="icon-dark" src={t.logoDark} alt="" loading="lazy" decoding="async" />
+                )}
+              </span>
+            );
+          })()}
+          <div className="j-body">
+            {/* role, then organisation, then dates: three lines, no "@" */}
+            <h3 {...anim()}>{t.role}</h3>
+            <p {...anim()}><span className="j-org">{t.organisation}</span></p>
+            <p {...anim()}><When when={t.when} now={now} /></p>
+            {renderPoints(t.detail, anim)}
+          </div>
         </li>
       ))}
     </ul>
   );
 }
 
-export default function Journey() {
+/** the date range, its length ("1 yr 5 mos", only when both ends name a month) and a "Now" badge for "Present" */
+function When({ when, now }: { when: string; now: Date }) {
+  const r = parseRange(when, now);
+  return (
+    <span className="j-when">
+      {span(when)}
+      {r?.months ? <span className="j-dur"> · {duration(r.months)}</span> : null}
+      {r?.present && (
+        <span className="j-now">
+          <span className="j-now-dot" aria-hidden="true" />
+          Now
+        </span>
+      )}
+    </span>
+  );
+}
+
+// builtAt: when the page was generated. The first render uses it so the browser matches the prebuilt HTML;
+// right after, "now" becomes today, so "Present" bars and durations stay current long after the build.
+export default function Journey({ builtAt }: { builtAt: number }) {
   const [active, setActive] = useState<TabId>(tabs[0]?.id ?? "experience");
+  const [now, setNow] = useState(() => new Date(builtAt));
+  useEffect(() => setNow(new Date()), []);
+  const [lit, setLit] = useState<string | null>(null);
+  const link: Link = { lit, light: setLit };
+  // the first time the section scrolls into view: the strip's pills grow in and the "Now" dots pulse three times
+  const [seen, setSeen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const row = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
 
@@ -168,7 +241,7 @@ export default function Journey() {
   };
 
   return (
-    <div className="journey">
+    <div className={seen ? "journey seen" : "journey"} ref={root}>
       <div className="j-tabs" role="tablist" aria-label="Journey so far" ref={row} onKeyDown={onKey}>
         {tabs.map((t) => (
           <button
@@ -187,6 +260,25 @@ export default function Journey() {
         ))}
         <span className="j-indicator" ref={bar} aria-hidden="true" />
       </div>
+      <div className="j-main">
+      <TimeStrip
+        entries={stripEntries}
+        active={active}
+        now={now}
+        seen={seen}
+        lit={lit}
+        onLight={setLit}
+        onSelect={(tab, key) => {
+          select(tab as TabId);
+          // once the tab has rendered, bring its entry into view and move focus there
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            const el = document.getElementById(`jentry-${slug(key)}`);
+            if (!el) return;
+            el.focus({ preventScroll: true });
+            el.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          }));
+        }}
+      />
       <div className="j-panels">
         {tabs.map((t) => (
           <div
@@ -199,9 +291,10 @@ export default function Journey() {
           >
             {/* names the panel when scripts are off and every panel shows */}
             <p className="j-panel-head">{t.label}</p>
-            <Panel id={t.id} />
+            <Panel id={t.id} now={now} link={link} />
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

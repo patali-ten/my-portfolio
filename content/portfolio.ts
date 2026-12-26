@@ -196,11 +196,17 @@ export const journeyTabs = [
 ] as const;
 
 // role: line 1 of the heading; organisation: line 2, in plum; when: line 3. detail: the bullet points.
-export const timeline: { when: string; role: string; organisation: string; detail: string; type: "education" | "experience" | "leadership" }[] = [
+// logo: the organisation's logo in public/tools, shown in a small tile beside the entry (leave it out for none).
+// shortLabel: the short name on its pill in the journey's time strip (defaults to the organisation).
+// logoDark: a lighter version for dark mode. logoFill: the image is the whole tile (a full-bleed square, e.g. AIESEC's blue).
+export const timeline: { when: string; role: string; organisation: string; shortLabel?: string; logo?: string; logoDark?: string; logoFill?: boolean; detail: string; type: "education" | "experience" | "leadership" }[] = [
   {
     when: "Dec 2026 - Present",
     role: "Solutions Engineer Intern",
     organisation: "Lanka Education and Research Network (LEARN)",
+    shortLabel: "LEARN",
+    logo: "/tools/learn-logo.png",
+    logoDark: "/tools/learn-logo-dark.png",
     detail: "Analysing network and service usage data for Sri Lanka's national research and education network, and building reports and dashboards that turn it into insights for decision-making.",
     type: "experience",
   },
@@ -208,6 +214,8 @@ export const timeline: { when: string; role: string; organisation: string; detai
     when: "2024 – Present",
     role: "BSc (Hons) in Information Technology, specialising in Data Science",
     organisation: "Sri Lanka Institute of Information Technology (SLIIT)",
+    shortLabel: "BSc · SLIIT",
+    logo: "/tools/sliit-crest.png",
     detail: "CGPA 3.72 · Modules: Machine Learning and Optimization Methods, Data Warehousing, Information Retrieval and Web Analytics, Massive Data Processing and Cloud Computing, Database Systems and Data-driven Applications",
     type: "education",
   },
@@ -215,6 +223,9 @@ export const timeline: { when: string; role: string; organisation: string; detai
     when: "Mar 2025 – Jul 2026",
     role: "Manager, Outgoing Global Volunteering",
     organisation: "AIESEC in SLIIT Kandy Uni",
+    shortLabel: "AIESEC",
+    logo: "/tools/aiesec-tile.png",
+    logoFill: true,
     detail: "Mentored students and led recruitment campaigns that raised student engagement and programme participation.",
     type: "leadership",
   },
@@ -222,6 +233,8 @@ export const timeline: { when: string; role: string; organisation: string; detai
     when: "2020 – 2022",
     role: "GCE Advanced Level",
     organisation: "Mahamaya Girls' College, Kandy",
+    shortLabel: "A/L · Mahamaya",
+    logo: "/tools/mahamaya-crest.png",
     detail: "Physical Science stream · Member, Senior Science Society",
     type: "education",
   },
