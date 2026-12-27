@@ -121,6 +121,7 @@ function Panel({ id, now, link }: { id: TabId; now: Date; link: Link }) {
         <li
           key={entryKey(t)}
           id={`jentry-${slug(entryKey(t))}`}
+          data-kind={t.type}
           className={["j-entry", t.logo && "has-logo", link.lit === entryKey(t) && "lit"].filter(Boolean).join(" ")}
           tabIndex={-1}
           onMouseEnter={() => link.light(entryKey(t))}
@@ -193,6 +194,18 @@ export default function Journey({ builtAt }: { builtAt: number }) {
   const row = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
 
+  // tab focus rings only after real keyboard use: some browsers match :focus-visible on a mouse click, or when a
+  // pill click moves focus to its tab, so the row carries data-kbd while the last input was a key, not a pointer
+  useEffect(() => {
+    const list = row.current;
+    if (!list) return;
+    const key = (e: globalThis.KeyboardEvent) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) list.dataset.kbd = ""; };
+    const point = () => { delete list.dataset.kbd; };
+    document.addEventListener("keydown", key, true);
+    document.addEventListener("pointerdown", point, true);
+    return () => { document.removeEventListener("keydown", key, true); document.removeEventListener("pointerdown", point, true); };
+  }, []);
+
   // slide the one indicator to the chosen tab: down the rail on desktop, along the row on phones
   useLayoutEffect(() => {
     const list = row.current, ind = bar.current;
@@ -253,12 +266,13 @@ export default function Journey({ builtAt }: { builtAt: number }) {
             aria-controls={`jpanel-${t.id}`}
             tabIndex={t.id === active ? 0 : -1}
             className="j-tab"
+            data-kind={t.id}
             onClick={() => select(t.id)}
           >
             {t.label}
           </button>
         ))}
-        <span className="j-indicator" ref={bar} aria-hidden="true" />
+        <span className="j-indicator" ref={bar} data-kind={active} aria-hidden="true" />
       </div>
       <div className="j-main">
       <TimeStrip

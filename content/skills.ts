@@ -28,8 +28,8 @@ export const categories = [
 
 // The line under the heading: "hover" on a mouse or trackpad, "touch" on phones and tablets
 export const toolkitHint = {
-  hover: "Hover a skill to see where I used it, or pick a project to see its stack.",
-  touch: "Tap a skill to see where I used it, or pick a project to see its stack.",
+  hover: "Hover a skill to see where I used it.",
+  touch: "Tap a skill to see where I used it.",
 };
 export type CategoryId = (typeof categories)[number]["id"];
 
@@ -41,7 +41,7 @@ const featured = (id: string): SkillProject => {
 };
 
 const EPIC: SkillProject = { name: "Epic Green Ecosystems", type: "github", href: "https://github.com/patali-ten/Epic-GreenEcosystems" };
-const PORTFOLIO: SkillProject = { name: "This portfolio", type: "github", href: "https://github.com/patali-ten/my-portfolio" };
+const PORTFOLIO: SkillProject = { name: "This site", type: "github", href: "https://github.com/patali-ten/my-portfolio" };
 
 export const skills: Skill[] = [
   // languages

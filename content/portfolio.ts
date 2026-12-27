@@ -211,7 +211,7 @@ export const timeline: { when: string; role: string; organisation: string; short
     type: "experience",
   },
   {
-    when: "2024 – Present",
+    when: "Oct 2023 – Present",
     role: "BSc (Hons) in Information Technology, specialising in Data Science",
     organisation: "Sri Lanka Institute of Information Technology (SLIIT)",
     shortLabel: "BSc · SLIIT",

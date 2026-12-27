@@ -1,11 +1,11 @@
 "use client";
 
 // The timeline at the top of "Journey so far": every dated entry as a labelled pill on a year axis
-// (2020, or the earliest start, to next year), one lane per kind: education on top, then leadership, then experience.
+// (1 Jan 2020, or the earliest start, to the end of the month six months after today), one lane per kind: education on top, then leadership, then experience.
 // The open tab's pills are solid plum; the rest are a soft plum tint. A dashed line marks today.
 // Once the section first scrolls into view (`seen`), the pills grow in from their left edge in date order.
 // Hover or focus a pill for its details and to light its entry; click it to open its tab and go to that entry.
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { parseRange } from "./journeyDates";
 
 export type StripEntry = {
@@ -39,8 +39,10 @@ export default function TimeStrip({ entries, active, now, seen, lit, onLight, on
     .sort((a, b) => +a.r.start - +b.r.start);
 
   const first = Math.min(2020, ...dated.map((e) => e.r.startYear));
-  const last = now.getFullYear() + 1;
-  const from = +new Date(first, 0, 1), to = +new Date(last, 0, 1);
+  // the axis ends about six months past today, rounded to the end of that month, so "Today" and the newest pill
+  // have room on the right; worked out at load time like "Present"
+  const end = new Date(now.getFullYear(), now.getMonth() + 7, 1);
+  const from = +new Date(first, 0, 1), to = +end;
   const pct = (d: Date) => Math.max(0, Math.min(100, ((+d - from) / (to - from)) * 100));
 
   // one group of lanes per kind, in LANE_ORDER; inside a kind, a pill takes the first lane free at its start
@@ -90,15 +92,33 @@ export default function TimeStrip({ entries, active, now, seen, lit, onLight, on
     return () => ro.disconnect();
   }, [entries, now]);
 
+  // one shine across the open tab's pills once they have grown in, then never again
+  const growMs = pills.length * 120 + 600;
+  const [shine, setShine] = useState(false);
+  useEffect(() => {
+    if (!seen) return;
+    setShine(true);
+    const t = window.setTimeout(() => setShine(false), growMs + 800);
+    return () => clearTimeout(t);
+  }, [seen, growMs]);
+
   if (!dated.length) return null;
-  const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  // each year's label sits in the middle of the part of that year on the axis, and only when at least half of the
+  // year is shown; faint ticks mark the 1 January boundaries in between
+  const lastYear = end.getFullYear() - (end.getMonth() === 0 ? 1 : 0);
+  const years = Array.from({ length: lastYear - first + 1 }, (_, i) => first + i).flatMap((y) => {
+    const a = Math.max(from, +new Date(y, 0, 1)), b = Math.min(to, +new Date(y + 1, 0, 1));
+    const full = +new Date(y + 1, 0, 1) - +new Date(y, 0, 1);
+    return (b - a) / full >= 0.5 ? [{ y, mid: (((a + b) / 2 - from) / (to - from)) * 100 }] : [];
+  });
+  const ticks = Array.from({ length: lastYear - first }, (_, i) => pct(new Date(first + i + 1, 0, 1))).filter((x) => x > 0 && x < 100);
 
   return (
     <div
-      className={seen ? "j-strip in" : "j-strip"}
+      className={["j-strip", seen && "in", shine && "shine"].filter(Boolean).join(" ")}
       role="group"
       aria-label="Timeline of the journey"
-      style={{ "--today-delay": `${pills.length * 120 + 600}ms` } as CSSProperties}
+      style={{ "--today-delay": `${growMs}ms` } as CSSProperties}
     >
       <div
         className="j-lanes"
@@ -117,6 +137,7 @@ export default function TimeStrip({ entries, active, now, seen, lit, onLight, on
               type="button"
               className={cls}
               data-key={p.key}
+              data-kind={p.tab}
               data-lane={p.lane}
               data-anchor={p.anchor}
               style={{ left: `${p.x}%`, width: `${p.w}%`, top: p.lane * (LANE + GAP), "--order": p.order } as CSSProperties}
@@ -147,15 +168,12 @@ export default function TimeStrip({ entries, active, now, seen, lit, onLight, on
         })}
       </div>
       <div className="j-axis" aria-hidden="true">
-        {years.map((y, i) => (
-          <span
-            key={y}
-            className="j-tick"
-            style={{ left: `${pct(new Date(y, 0, 1))}%` }}
-            data-edge={i === 0 ? "start" : i === years.length - 1 ? "end" : undefined}
-            data-odd={(y - first) % 2 === 1 ? "" : undefined}
-          >
-            <span>{y}</span>
+        {ticks.map((x) => (
+          <span key={x} className="j-tick" style={{ left: `${x}%` }} />
+        ))}
+        {years.map(({ y, mid }) => (
+          <span key={y} className="j-year" style={{ left: `${mid}%` }} data-odd={(y - first) % 2 === 1 ? "" : undefined}>
+            {y}
           </span>
         ))}
       </div>

@@ -22,6 +22,12 @@ function Icon({ s }: { s: Skill }) {
   );
 }
 
+const Funnel = () => (
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 5h18l-7 8.5V19l-4 2v-7.5L3 5z" />
+  </svg>
+);
+
 const External = () => (
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
@@ -33,7 +39,8 @@ const External = () => (
  * first as chips; methods follow as quieter tags.
  * - A chip's "Used in" popover (a bottom sheet on phones) previews on hover (mouse) or keyboard focus, and a
  *   click or tap pins it until an outside click, Esc or another chip. It floats, so nothing moves.
- * - "View by project" dims every chip a project didn't use: a preview on hover or focus, kept on by a click.
+ * - "Filter by project" dims every chip a project didn't use: a preview on hover or focus, kept on by a click.
+ *   "All" (the default) shows every chip; Esc, an outside click or clicking the chosen project returns to it.
  */
 export default function Toolkit({ heading }: { heading: string }) {
   const [open, setOpen] = useState<string | null>(null); // skill name
@@ -87,7 +94,7 @@ export default function Toolkit({ heading }: { heading: string }) {
     if (sheet) return setPos({ left: 0, top: 0, sheet });
     const w = wrap.current.getBoundingClientRect();
     const c = chip.getBoundingClientRect();
-    const width = Math.min(320, w.width);
+    const width = Math.min(300, w.width); // the popover's widest
     setPos({ left: Math.max(0, Math.min(c.left - w.left, w.width - width)), top: c.bottom - w.top + 8, sheet });
   }, [open]);
 
@@ -205,13 +212,23 @@ export default function Toolkit({ heading }: { heading: string }) {
             <span className="hint-touch">{toolkitHint.touch}</span>
           </p>
           <div className="kit-lens" role="group" aria-labelledby="kit-lens-label">
-            <span id="kit-lens-label" className="kit-lens-label">View by project:</span>
+            <span id="kit-lens-label" className="kit-lens-label"><Funnel />Filter by project</span>
             <ul>
+              <li>
+                <button
+                  type="button"
+                  className={lensPin ? "lens-btn" : "lens-btn on"}
+                  aria-pressed={!lensPin}
+                  onClick={() => { setLensPin(null); setLensPeek(null); }}
+                >
+                  All
+                </button>
+              </li>
               {skillProjects.map((p) => (
                 <li key={p.name}>
                   <button
                     type="button"
-                    className={lens === p.name ? "lens-btn on" : "lens-btn"}
+                    className={lensPin === p.name ? "lens-btn on" : lensPeek === p.name ? "lens-btn peek" : "lens-btn"}
                     aria-pressed={lensPin === p.name}
                     onPointerEnter={(e) => { if (e.pointerType === "mouse" && canHover()) setLensPeek(p.name); }}
                     onPointerLeave={(e) => { if (e.pointerType === "mouse") setLensPeek(null); }}
@@ -275,9 +292,12 @@ export default function Toolkit({ heading }: { heading: string }) {
                 <strong>{cur.name}</strong>
                 {cur.detail && <span>{cur.detail}</span>}
               </p>
-              <button type="button" className="pop-close" aria-label="Close" onClick={() => close(true)}>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-              </button>
+              {/* a preview closes itself; only a pinned popover (every tap on touch) needs the button */}
+              {(pinned || pos.sheet) && (
+                <button type="button" className="pop-close" aria-label="Close" onClick={() => close(true)}>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+              )}
             </div>
             {feat.length > 0 && (
               <>
