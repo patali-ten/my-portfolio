@@ -135,10 +135,10 @@ function Panel({ id, now, link }: { id: TabId; now: Date; link: Link }) {
             return (
               <span className={`j-logo${t.logoFill ? " fill" : ""} ${a.className}`} style={a.style} aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={t.logoDark ? "icon-light" : undefined} src={t.logo} alt="" loading="lazy" decoding="async" />
+                <img className={t.logoDark ? "icon-light" : undefined} src={t.logo} alt="" width={32} height={24} loading="lazy" decoding="async" />
                 {t.logoDark && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img className="icon-dark" src={t.logoDark} alt="" loading="lazy" decoding="async" />
+                  <img className="icon-dark" src={t.logoDark} alt="" width={32} height={24} loading="lazy" decoding="async" />
                 )}
               </span>
             );

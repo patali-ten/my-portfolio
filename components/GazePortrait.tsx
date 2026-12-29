@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 
 /**
  * The one moving moment of the site.
@@ -29,6 +30,7 @@ const SECTOR_POSE: Record<string, Pose> = {
 const POSE_ANGLE: Partial<Record<Pose, number>> = {
   r: 0, dr: 1, d: 2, dl: 3, l: 4, ul: -3, u: -2, ur: -1,
 };
+const SIZES = "(max-width: 60rem) min(300px, 80vw), 440px"; // the portrait's shown width (.hero-figure)
 const STEP = Math.PI / 4;
 const HYST = STEP * 0.06; // just enough to stop flip-flopping on a boundary, small enough to feel instant
 
@@ -54,14 +56,46 @@ export default function GazePortrait({
   basePath?: string;
   alt: string;
 }) {
+  // the centre pose is the page's largest paint: announce it in <head> so the browser asks for it first
+  preload(`${basePath}c.${EXT}`, {
+    as: "image",
+    imageSrcSet: `${basePath}c-560.${EXT} 560w, ${basePath}c.${EXT} 800w`,
+    imageSizes: SIZES,
+    fetchPriority: "high",
+  });
   const wrap = useRef<HTMLDivElement>(null);
   const imgs = useRef<(HTMLImageElement | null)[]>([]);
-  // the centre pose loads first and on its own (it is the one on screen); the other eight are requested once it
-  // has arrived, so they never compete with it on a slow connection
+  // the centre pose loads first and on its own (it is the one on screen). The other eight wait for the first pointer
+  // movement or touch, or for the browser to go idle after the page has loaded, so on a slow phone they never compete
+  // with the first paint
   const [rest, setRest] = useState(false);
   useEffect(() => {
-    const c = imgs.current[POSES.indexOf("c")];
-    if (c?.complete && c.naturalWidth > 0) setRest(true); // already loaded before hydration
+    let done = false, idle = 0, timer = 0;
+    const go = () => {
+      if (done) return;
+      done = true;
+      setRest(true);
+      off();
+    };
+    const later = () => {
+      timer = window.setTimeout(() => {
+        idle = "requestIdleCallback" in window ? window.requestIdleCallback(go, { timeout: 3000 }) : Number(globalThis.setTimeout(go, 0));
+      }, 1500);
+    };
+    const off = () => {
+      window.removeEventListener("pointermove", go);
+      window.removeEventListener("pointerdown", go);
+      window.removeEventListener("load", later);
+    };
+    window.addEventListener("pointermove", go, { passive: true });
+    window.addEventListener("pointerdown", go, { passive: true });
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later);
+    return () => {
+      off();
+      clearTimeout(timer);
+      if (idle && "cancelIdleCallback" in window) window.cancelIdleCallback(idle);
+    };
   }, []);
 
   useEffect(() => {
@@ -77,6 +111,12 @@ export default function GazePortrait({
     let idle: ReturnType<typeof setTimeout> | null = null;
     let raf = 0;
     let last = performance.now();
+    // the loop sleeps once every fade has finished and the drift has come to rest, and wakes on the next change
+    const wake = () => {
+      if (reduce || raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
+    };
 
     const paint = () => {
       imgs.current.forEach((img, i) => {
@@ -94,6 +134,7 @@ export default function GazePortrait({
       if (!img || !img.complete || img.naturalWidth === 0) return;
       top = i;
       z[i] = ++zTop;
+      wake();
       if (reduce) {
         op.fill(0);
         op[i] = 1;
@@ -108,12 +149,14 @@ export default function GazePortrait({
       show(poseFrom(dx, dy, r.width, POSES[top]));
       tilt.tx = Math.max(-1, Math.min(1, (dx / window.innerWidth) * 2));
       tilt.ty = Math.max(-1, Math.min(1, (dy / window.innerHeight) * 2));
+      wake();
 
       if (idle) clearTimeout(idle);
       idle = setTimeout(() => {
         show("c");
         tilt.tx = 0;
         tilt.ty = 0;
+        wake();
       }, IDLE_MS);
     };
 
@@ -133,12 +176,14 @@ export default function GazePortrait({
       tilt.y += (tilt.ty - tilt.y) * 0.08;
       el.style.setProperty("--tx", `${tilt.x * 10}px`);
       el.style.setProperty("--ty", `${tilt.y * 6}px`);
-      raf = requestAnimationFrame(loop);
+      const settled = op.every((v, i) => (i === top ? v === 1 : v === 0))
+        && Math.abs(tilt.tx - tilt.x) < 0.002 && Math.abs(tilt.ty - tilt.y) < 0.002;
+      raf = settled ? 0 : requestAnimationFrame(loop);
     };
 
     paint();
     window.addEventListener("pointermove", onMove, { passive: true });
-    if (!reduce) raf = requestAnimationFrame(loop);
+    wake();
     return () => {
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(raf);
@@ -154,6 +199,10 @@ export default function GazePortrait({
           key={p}
           ref={(n) => { imgs.current[i] = n; }}
           src={p === "c" || rest ? `${basePath}${p}.${EXT}` : undefined}
+          // 560px wide for phones and 1x screens (shown at 300 to 440 CSS px; WebP quality 92, alpha lossless),
+          // the 800px lossless original for sharper screens
+          srcSet={p === "c" || rest ? `${basePath}${p}-560.${EXT} 560w, ${basePath}${p}.${EXT} 800w` : undefined}
+          sizes={SIZES}
           alt=""
           draggable={false}
           // the centre pose is visible before JS runs

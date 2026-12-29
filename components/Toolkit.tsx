@@ -13,10 +13,10 @@ function Icon({ s }: { s: Skill }) {
   return (
     <span className="skill-icon" aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.iconDark ? "icon-light" : undefined} src={s.icon} alt="" width={20} height={20} />
+      <img className={s.iconDark ? "icon-light" : undefined} src={s.icon} alt="" width={20} height={20} loading="lazy" decoding="async" />
       {s.iconDark && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="icon-dark" src={s.iconDark} alt="" width={20} height={20} />
+        <img className="icon-dark" src={s.iconDark} alt="" width={20} height={20} loading="lazy" decoding="async" />
       )}
     </span>
   );

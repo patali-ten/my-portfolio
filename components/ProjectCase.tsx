@@ -1,5 +1,6 @@
 import { isFilled, type Metric, type Project } from "@/content/portfolio";
 import SocialIcon from "@/components/SocialIcon";
+import CardShot from "@/components/CardShot";
 
 const show = (m: Metric) => m.display ?? `${m.value}${m.unit ?? ""}`;
 
@@ -26,13 +27,7 @@ export default function ProjectCase({ p }: { p: Project }) {
     <article className="card" id={p.id} data-tags={p.tags.join(" ")}>
       {p.image && (
         <div className={`card-img${chart ? " contain" : ""}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={p.image}
-            alt={chart ? `Chart from ${p.title}` : `Screenshot of ${p.title}`}
-            loading="lazy"
-            decoding="async"
-          />
+          <CardShot src={p.image} alt={chart ? `Chart from ${p.title}` : `Screenshot of ${p.title}`} />
         </div>
       )}
       <div className="card-body">

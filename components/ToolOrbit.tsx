@@ -191,10 +191,10 @@ export default function ToolOrbit() {
               onClick={() => onClick(i)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={t.iconDark ? "icon-light" : undefined} src={t.icon} alt="" width={28} height={28} />
+              <img className={t.iconDark ? "icon-light" : undefined} src={t.icon} alt="" width={28} height={28} loading="lazy" decoding="async" />
               {t.iconDark && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className="icon-dark" src={t.iconDark} alt="" width={28} height={28} />
+                <img className="icon-dark" src={t.iconDark} alt="" width={28} height={28} loading="lazy" decoding="async" />
               )}
             </button>
             <span className="tile-tip" aria-hidden="true"><strong>{t.label}</strong><span>{t.used}</span></span>

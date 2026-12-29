@@ -153,10 +153,10 @@ export default function TimeStrip({ entries, active, now, seen, lit, onLight, on
                 {p.logo && (
                   <span className="j-pill-logo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className={p.logoDark ? "icon-light" : undefined} src={p.logo} alt="" />
+                    <img className={p.logoDark ? "icon-light" : undefined} src={p.logo} alt="" width={14} height={14} loading="lazy" decoding="async" />
                     {p.logoDark && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img className="icon-dark" src={p.logoDark} alt="" />
+                      <img className="icon-dark" src={p.logoDark} alt="" width={14} height={14} loading="lazy" decoding="async" />
                     )}
                   </span>
                 )}
