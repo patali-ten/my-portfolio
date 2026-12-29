@@ -1,15 +1,18 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contactForm as t } from "@/content/portfolio";
 
 /**
  * Sends in the page through Web3Forms (no backend of our own). The access key comes from
  * NEXT_PUBLIC_WEB3FORMS_KEY; Web3Forms keys are meant to be public and only deliver to the address they were made for.
  * Fields are checked before sending, each with its own message under it; the outcome is announced in a polite live region.
+ * The "sent" line fades out after 4s (or goes at once when the visitor types again); error lines stay until the next
+ * submit or edit.
  */
 const ENDPOINT = "https://api.web3forms.com/submit";
 const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+const SENT_FOR = 4000, FADE = 400;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Field = "name" | "email" | "message";
@@ -20,6 +23,23 @@ export default function ContactForm({ to }: { to: string }) {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [checked, setChecked] = useState(false); // after the first send, fields re-check as they are typed in
   const [status, setStatus] = useState<Status>("idle");
+  const [fading, setFading] = useState(false);
+  const timers = useRef<number[]>([]);
+  const clearTimers = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  useEffect(() => clearTimers, []);
+
+  // show the "sent" line, then fade it out and remove it; under reduced motion it just goes
+  const showSent = () => {
+    clearTimers();
+    setFading(false);
+    setStatus("sent");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    timers.current.push(window.setTimeout(() => {
+      if (still) { setStatus("idle"); return; }
+      setFading(true);
+      timers.current.push(window.setTimeout(() => { setFading(false); setStatus("idle"); }, FADE));
+    }, SENT_FOR));
+  };
   const refs = { name: useRef<HTMLInputElement>(null), email: useRef<HTMLInputElement>(null), message: useRef<HTMLTextAreaElement>(null) };
 
   const check = (v: Record<Field, string>) => {
@@ -35,12 +55,14 @@ export default function ContactForm({ to }: { to: string }) {
     const next = { ...values, [f]: ev.target.value };
     setValues(next);
     if (checked) setErrors(check(next));
-    if (status === "sent" || status === "error") setStatus("idle");
+    if (status === "sent" || status === "error") { clearTimers(); setFading(false); setStatus("idle"); }
   };
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
+    clearTimers();
+    setFading(false);
     const form = e.currentTarget;
     const found = check(values);
     setChecked(true);
@@ -50,7 +72,7 @@ export default function ContactForm({ to }: { to: string }) {
 
     // the honeypot: people never see or reach it, so a tick means a bot. Act as if it went, send nothing.
     if ((form.elements.namedItem("botcheck") as HTMLInputElement | null)?.checked) {
-      setStatus("sent");
+      showSent();
       return;
     }
     if (!KEY) {
@@ -82,7 +104,7 @@ export default function ContactForm({ to }: { to: string }) {
       setValues({ name: "", email: "", message: "" });
       setChecked(false);
       setErrors({});
-      setStatus("sent");
+      showSent();
     } catch {
       setStatus("error");
     }
@@ -125,7 +147,7 @@ export default function ContactForm({ to }: { to: string }) {
         </button>
         <p className="contact-status" role="status" aria-live="polite">
           {status === "sending" && <span className="sr-only">{t.sending}</span>}
-          {status === "sent" && <span className="contact-ok">{t.success}</span>}
+          {status === "sent" && <span className={fading ? "contact-ok fade" : "contact-ok"}>{t.success}</span>}
           {status === "error" && (
             <span className="contact-bad">
               {t.error} <a href={`mailto:${to}`}>{to}</a>

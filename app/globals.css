@@ -737,7 +737,9 @@ html:not(.js) .j-panel + .j-panel { margin-top: var(--space-2xl); }
 @keyframes contact-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .contact-spin { animation: none; border-right-color: currentColor; opacity: 0.6; } }
 .contact-status { font-size: var(--text-sm); color: var(--close-ink-2); flex: 1 1 18rem; min-width: 0; }
-.contact-ok { color: var(--close-ok); font-weight: 600; }
+.contact-ok { color: var(--close-ok); font-weight: 600; transition: opacity 400ms var(--ease-out); }
+.contact-ok.fade { opacity: 0; }
+@media (max-width: 39.99rem) { .contact-status { flex-basis: 100%; } }
 .contact-bad { color: var(--close-err); }
 .contact-bad a { color: var(--close-ink); overflow-wrap: anywhere; }
 .foot { background: var(--close-bg); color: var(--close-ink-2); font-size: var(--text-sm); }
