@@ -76,7 +76,7 @@ export default function Home() {
         <section id="contact" className="section close">
           <div className="container close-grid">
             <div>
-              <h2>Let&apos;s talk data.</h2>
+              <h2>Have something in mind?</h2>
               <p className="contact-open">{profile.openTo}</p>
               <ul className="socials">
                 {Object.entries(profile.links).filter(([, v]) => isFilled(v)).map(([k, v]) => (
@@ -89,14 +89,14 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <ContactForm to={profile.email} greeting={`Hello ${profile.shortName}`} />
+            <ContactForm to={profile.email} />
           </div>
         </section>
       </main>
 
       <footer className="foot">
         <div className="container foot-inner">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>© {profile.name}</span>
           <span>{profile.location}</span>
         </div>
       </footer>

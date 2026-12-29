@@ -13,7 +13,7 @@ export const profile = {
   tagline: "Curious by nature. A builder by habit. Always learning something new.",
   bio: "I'm a Data Science undergraduate at SLIIT with an interest in machine learning, statistics, data engineering, and AI-powered applications. I enjoy exploring new technologies, figuring out how things work, and turning what I learn into something tangible. There's always something new I want to learn, experiment with, or build.",
   location: "All rights reserved",
-  openTo: "Got a project in mind, a messy dataset, or an idea you want to test? Let's build something.",
+  openTo: "A project, an interesting idea, or just want to connect? I'm always happy to hear from people, exchange ideas, and explore new possibilities.",
   email: "patalitennakoon@gmail.com",
   links: {
     github: "https://github.com/patali-ten",
@@ -21,6 +21,19 @@ export const profile = {
     medium: "https://medium.com/@patalitennakoon",
   },
   resume: "/resume.pdf",
+};
+
+// the contact form's words. It sends through Web3Forms (key: NEXT_PUBLIC_WEB3FORMS_KEY in .env.local and on Vercel).
+// {name} is filled in with the sender's name.
+export const contactForm = {
+  labels: { name: "Your name", email: "Your email", message: "Message" },
+  send: "Send message",
+  sending: "Sending…",
+  subject: "New portfolio message from {name}",
+  fromName: "Portfolio contact form",
+  missing: { name: "Please enter your name.", email: "Please enter your email address.", emailBad: "Please enter a valid email address, like name@example.com.", message: "Please write a message." },
+  success: "Thanks! Your message is on its way. I'll reply to you by email.",
+  error: "Something went wrong. Please email me at", // followed by profile.email as a link
 };
 
 export type Metric = {
