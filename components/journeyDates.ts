@@ -6,7 +6,7 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
 
 type Point = { year: number; month: number | null; present: boolean };
 
-export type Range = {
+type Range = {
   start: Date;          // first day of the start month (or 1 January for a bare year)
   end: Date;            // last day of the end month, 31 December for a bare year, or today for "Present"
   startYear: number;

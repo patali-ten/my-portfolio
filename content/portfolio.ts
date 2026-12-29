@@ -261,7 +261,7 @@ export const achievements: { title: string; detail: string; link?: string }[] = 
 
 // Certifications & learning, the Certifications tab of the journey. status "in-progress" adds a small badge.
 // icon: the issuer logo in public/tools (iconDark: a lighter one for dark mode). items: modules, one per line.
-export type Certification = {
+type Certification = {
   title: string;
   issuer: string;
   icon?: string;

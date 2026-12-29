@@ -31,7 +31,7 @@ export const toolkitHint = {
   hover: "Hover a skill to see where I used it.",
   touch: "Tap a skill to see where I used it.",
 };
-export type CategoryId = (typeof categories)[number]["id"];
+type CategoryId = (typeof categories)[number]["id"];
 
 /** A project card in Selected work, by its id in portfolio.ts. */
 const featured = (id: string): SkillProject => {

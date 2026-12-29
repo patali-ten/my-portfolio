@@ -15,7 +15,7 @@ import { preload } from "react-dom";
  *   so the head never goes see-through (no "blink") and never lags behind the cursor.
  */
 
-export const POSES = ["ul", "u", "ur", "l", "c", "r", "dl", "d", "dr"] as const;
+const POSES = ["ul", "u", "ur", "l", "c", "r", "dl", "d", "dr"] as const;
 type Pose = (typeof POSES)[number];
 
 const IDLE_MS = 1600;

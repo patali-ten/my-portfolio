@@ -7,10 +7,11 @@ out
 next-env.d.ts
 .env.local
 
-# private notes and old image copies
-source/cv-notes.docx
-source/character_before_*/
 # redesign backups and screenshots
 .hallmark/
-# local Claude settings
-.claude/settings.local.json
+# local AI assistant rules and skills (kept on this computer, not published)
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
+skills-lock.json

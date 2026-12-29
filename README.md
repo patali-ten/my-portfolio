@@ -2,9 +2,6 @@
 
 A Next.js portfolio whose hero is a 3D you that turns to follow the cursor.
 
-- **GUIDE.md** — click-by-click: installs, ChatGPT character, Claude Code skills, Vercel deploy
-- **PROMPTS.md** — every prompt, in order
-- **CLAUDE.md** — rules Claude Code follows in this project
 - `content/portfolio.ts` — your content (only file you edit by hand)
 
 ```

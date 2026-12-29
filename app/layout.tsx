@@ -5,7 +5,7 @@ import "./globals.css";
 import { profile } from "@/content/portfolio";
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
+  title: `${profile.name} - ${profile.role}`,
   description: profile.tagline,
   openGraph: { title: `${profile.name} — ${profile.role}`, description: profile.tagline },
 };
