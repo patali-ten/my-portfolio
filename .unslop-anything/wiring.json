@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "targets": [
+    "app",
+    "components",
+    "content"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "app/base.css",
+      "file": "app/base.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/globals.css",
+      "file": "app/globals.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/layout.tsx",
+      "file": "app/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/page.tsx",
+      "file": "app/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#top",
+      "line": 28,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#work",
+      "line": 30,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#skills",
+      "line": 31,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#path",
+      "line": 32,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#contact",
+      "line": 33,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "work",
+      "line": 45,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "skills",
+      "line": 61,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "path",
+      "line": 67,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact",
+      "line": 76,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/tokens.css",
+      "file": "app/tokens.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/CardsMotion.tsx",
+      "file": "components/CardsMotion.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ContactForm.tsx",
+      "file": "components/ContactForm.tsx",
+      "line": 1
+    },
+    {
+      "kind": "field",
+      "value": "botcheck",
+      "line": 142,
+      "file": "components/ContactForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit async",
+      "line": 61,
+      "file": "components/ContactForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit onSubmit",
+      "line": 125,
+      "file": "components/ContactForm.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/GazePortrait.tsx",
+      "file": "components/GazePortrait.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/Hero.tsx",
+      "file": "components/Hero.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "top",
+      "line": 8,
+      "file": "components/Hero.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/HeroIntro.tsx",
+      "file": "components/HeroIntro.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/Journey.tsx",
+      "file": "components/Journey.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseEnter link.light",
+      "line": 127,
+      "file": "components/Journey.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseLeave link.light",
+      "line": 128,
+      "file": "components/Journey.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocus link.light",
+      "line": 129,
+      "file": "components/Journey.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur link.light",
+      "line": 130,
+      "file": "components/Journey.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown onKey",
+      "line": 258,
+      "file": "components/Journey.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick select",
+      "line": 270,
+      "file": "components/Journey.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLight setLit",
+      "line": 284,
+      "file": "components/Journey.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelect select",
+      "line": 285,
+      "file": "components/Journey.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/journeyDates.ts",
+      "file": "components/journeyDates.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/NavSpy.tsx",
+      "file": "components/NavSpy.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ProjectCase.tsx",
+      "file": "components/ProjectCase.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ProjectFilter.tsx",
+      "file": "components/ProjectFilter.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick apply",
+      "line": 70,
+      "file": "components/ProjectFilter.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/SocialIcon.tsx",
+      "file": "components/SocialIcon.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ThemeToggle.tsx",
+      "file": "components/ThemeToggle.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick flip",
+      "line": 33,
+      "file": "components/ThemeToggle.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/TimeStrip.tsx",
+      "file": "components/TimeStrip.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSelect",
+      "line": 145,
+      "file": "components/TimeStrip.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseEnter onLight",
+      "line": 146,
+      "file": "components/TimeStrip.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseLeave onLight",
+      "line": 147,
+      "file": "components/TimeStrip.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocus onLight",
+      "line": 148,
+      "file": "components/TimeStrip.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur onLight",
+      "line": 149,
+      "file": "components/TimeStrip.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/Toolkit.tsx",
+      "file": "components/Toolkit.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown pointer.current",
+      "line": 170,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerEnter clearTimeout",
+      "line": 171,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerLeave clearTimeout",
+      "line": 176,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocus quiet.current",
+      "line": 181,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur hideSoon",
+      "line": 185,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick close",
+      "line": 189,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setLensPin",
+      "line": 222,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerEnter setLensPeek",
+      "line": 233,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerLeave setLensPeek",
+      "line": 234,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocus setLensPeek",
+      "line": 235,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur setLensPeek",
+      "line": 236,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick const",
+      "line": 237,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerEnter clearTimeout",
+      "line": 282,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerLeave hideSoon",
+      "line": 283,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur const",
+      "line": 284,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick close",
+      "line": 297,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick goTo",
+      "line": 308,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "kit-lens-label",
+      "line": 215,
+      "file": "components/Toolkit.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/ToolOrbit.tsx",
+      "file": "components/ToolOrbit.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerEnter place",
+      "line": 187,
+      "file": "components/ToolOrbit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerLeave e.pointerType",
+      "line": 188,
+      "file": "components/ToolOrbit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocus place",
+      "line": 189,
+      "file": "components/ToolOrbit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur light",
+      "line": 190,
+      "file": "components/ToolOrbit.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClick",
+      "line": 191,
+      "file": "components/ToolOrbit.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "content/portfolio.ts",
+      "file": "content/portfolio.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "content/skills.ts",
+      "file": "content/skills.ts",
+      "line": 1
+    }
+  ]
+}

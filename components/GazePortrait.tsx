@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * The one moving moment of the site.
@@ -21,7 +21,7 @@ const IDLE_MS = 1600;
 const IN_MS = 130;   // new pose: fully visible after this long
 const OUT_MS = 160;  // old poses: fade-out time once the new one is mostly in
 const HOLD = 0.7;    // old poses wait until the new one reaches this opacity
-const EXT = "png";   // change to "webp" if you export webp
+const EXT = "webp";  // lossless WebP, the same pixels as the PNG originals in source/character-png
 
 const SECTOR_POSE: Record<string, Pose> = {
   "0": "r", "1": "dr", "2": "d", "3": "dl", "4": "l", "-4": "l", "-3": "ul", "-2": "u", "-1": "ur",
@@ -56,6 +56,13 @@ export default function GazePortrait({
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const imgs = useRef<(HTMLImageElement | null)[]>([]);
+  // the centre pose loads first and on its own (it is the one on screen); the other eight are requested once it
+  // has arrived, so they never compete with it on a slow connection
+  const [rest, setRest] = useState(false);
+  useEffect(() => {
+    const c = imgs.current[POSES.indexOf("c")];
+    if (c?.complete && c.naturalWidth > 0) setRest(true); // already loaded before hydration
+  }, []);
 
   useEffect(() => {
     const el = wrap.current;
@@ -82,6 +89,9 @@ export default function GazePortrait({
     const show = (p: Pose) => {
       const i = POSES.indexOf(p);
       if (i === top) return;
+      // a pose that has not arrived yet would fade the face out to nothing: stay on the current one
+      const img = imgs.current[i];
+      if (!img || !img.complete || img.naturalWidth === 0) return;
       top = i;
       z[i] = ++zTop;
       if (reduce) {
@@ -143,13 +153,15 @@ export default function GazePortrait({
         <img
           key={p}
           ref={(n) => { imgs.current[i] = n; }}
-          src={`${basePath}${p}.${EXT}`}
+          src={p === "c" || rest ? `${basePath}${p}.${EXT}` : undefined}
           alt=""
           draggable={false}
           // the centre pose is visible before JS runs
           style={{ opacity: p === "c" ? 1 : 0 }}
-          // preload all nine so swaps never flash
+          // the centre pose first and at high priority; the rest right after it, so swaps never flash
           loading="eager"
+          fetchPriority={p === "c" ? "high" : "low"}
+          onLoad={p === "c" ? () => setRest(true) : undefined}
           decoding="async"
         />
       ))}

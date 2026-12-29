@@ -8,7 +8,7 @@ This is a personal portfolio for a final-year Data Science undergraduate. Next.j
 - `components/Journey.tsx`: "Journey so far" as tabs (experience, leadership, education, certifications, highlights). Tab order and names are `journeyTabs` in `content/portfolio.ts`.
 - Time strip lanes (`components/TimeStrip.tsx`): one lane per tab (Education, Leadership, Experience, top to bottom). Entries of the same tab share their lane when their dates don't overlap; a tab gets an extra sub-lane only for entries that overlap in time.
 - `components/GazePortrait.tsx`: the hero portrait that turns to follow the cursor.
-- `public/character/{ul,u,ur,l,c,r,dl,d,dr}.png`: the 9 poses. **Already finished**: aligned, background removed, edges cleaned, 800×875 (the bottom 75px of hoodie was added from the sheet so it isn't cut off at the headphones). Do NOT re-slice or regenerate them unless I ask. The original sheet is in `source/character_sheet.png`.
+- `public/character/{ul,u,ur,l,c,r,dl,d,dr}.webp`: the 9 poses, as lossless WebP (the PNG originals, same pixels, are in `source/character-png/`). The centre pose loads first; the other eight load after it. **Already finished**: aligned, background removed, edges cleaned, 800×875 (the bottom 75px of hoodie was added from the sheet so it isn't cut off at the headphones). Do NOT re-slice or regenerate them unless I ask. The original sheet is in `source/character_sheet.png`.
 - `components/ThemeToggle.tsx` + the inline script in `app/layout.tsx`: light/dark mode (remembers choice, follows the system setting on first visit, no flash).
 - `app/globals.css`: ALL colours are tokens at the top, under `[data-theme="light"]` and `[data-theme="dark"]`. Restyle through tokens.
 - `public/resume.pdf`: the downloadable CV.

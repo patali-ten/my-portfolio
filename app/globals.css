@@ -28,7 +28,7 @@
   --tab-hover: color-mix(in srgb, var(--accent) 5%, transparent);
   /* journey hues, one per tab: X and X-2 are the open tab's pill gradient (white labels pass on both ends),
      X-tint the other pills' fill and edge, X-ink their labels, the "Now" badge and the hovered entry */
-  --edu: #7c3aed; --edu-2: #9333ea; --edu-tint: #7c3aed; --edu-ink: #5b21b6;       /* education: vivid violet */
+  --edu: #7436d1; --edu-2: #8f3bd6; --edu-tint: #7436d1; --edu-ink: #582a99;       /* education: violet, leaning to the hoodie plum */
   --lead: #be185d; --lead-2: #d02670; --lead-tint: #db2777; --lead-ink: #9d174d;   /* leadership: hot pink */
   --exp: #0f766e; --exp-2: #0d8075; --exp-tint: #0d9488; --exp-ink: #115e59;       /* experience: teal */
   --now: #1f8a4c;           /* the "Now" dot on ongoing entries */
@@ -98,7 +98,7 @@
   --tab-on: color-mix(in srgb, var(--accent) 15%, transparent);    /* the chosen journey tab: a plum tint, lighter than the band */
   --tab-hover: color-mix(in srgb, var(--accent) 7%, transparent);
   /* deeper fills than the dark accents, so white labels stay readable; lighter inks for the other pills */
-  --edu: #7c3aed; --edu-2: #9333ea; --edu-tint: #c4b5fd; --edu-ink: #ddd6fe;
+  --edu: #7436d1; --edu-2: #8f3bd6; --edu-tint: #c8b0f5; --edu-ink: #e1d2fb;
   --lead: #be185d; --lead-2: #d02670; --lead-tint: #f9a8d4; --lead-ink: #fbcfe8;
   --exp: #0f766e; --exp-2: #0d8075; --exp-tint: #5eead4; --exp-ink: #99f6e4;
   --now: #4ade80;
@@ -214,11 +214,11 @@ body::before {
   -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.04em;
 }
 .hero-hi { display: block; }
-/* thin caret after the name: five slow blinks, then it rests (static under reduced motion) */
+/* thin caret after the name: five slow blinks, then it rests, visible (static under reduced motion) */
 .caret {
   display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.04em;
   border-radius: 1px; background: var(--accent-2);
-  animation: caret 1.1s steps(1, end) infinite;
+  animation: caret 1.1s steps(1, end) 5;
 }
 @keyframes caret { 50% { opacity: 0; } }
 .hero-tag {
@@ -244,6 +244,10 @@ body::before {
 .btn-pill:hover { background: var(--pill-hover); color: var(--pill-hover-ink); border-color: var(--pill-hover); }
 .btn-pill svg { width: 18px; height: 18px; flex-shrink: 0; }
 .link { font-size: 15px; font-weight: 700; text-underline-offset: 4px; }
+/* standalone links: at least a 24px target */
+.cta .link, .card-repo { display: inline-flex; align-items: center; min-height: 24px; padding-block: 2px; }
+.link-file { gap: 6px; }
+.link-file svg { width: 16px; height: 16px; flex-shrink: 0; }
 .link:hover { color: var(--accent); }
 .link:active { opacity: 0.7; }
 
@@ -531,13 +535,8 @@ body::before {
 .j-panel-head { font-size: var(--text-title); font-weight: 700; color: var(--heading); margin-bottom: var(--space-lg); }
 /* scripts on: one panel at a time, at its own height */
 .js .j-panel:not(.active) { display: none; }
-/* desktop: every panel in the same grid cell, only the active one visible, so the box keeps the tallest height
-   and nothing below moves when the tab changes */
-@media (min-width: 64rem) {
-  .js .j-panels { display: grid; }
-  .js .j-panel { grid-area: 1 / 1; }
-  .js .j-panel:not(.active) { display: block; visibility: hidden; }
-}
+/* a tab change: the box eases between the two panels' heights (Journey.tsx sets the heights; none under reduced motion) */
+.j-panels.sizing { overflow: hidden; transition: height 300ms var(--ease-tab); }
 .js .j-panel-head { display: none; }
 html:not(.js) .j-tabs { display: none; }
 html:not(.js) .journey { grid-template-columns: minmax(0, 1fr); }
@@ -573,6 +572,8 @@ html:not(.js) .j-panel + .j-panel { margin-top: var(--space-2xl); }
   --hue-edge: color-mix(in srgb, var(--hue-tint) 35%, transparent);
   --hue-glow: color-mix(in srgb, var(--hue-tint) 34%, transparent);
 }
+/* a short pill keeps its look, but its hit area is at least 24px wide */
+.j-pill::before { content: ""; position: absolute; top: 0; bottom: 0; left: min(0px, calc((100% - 24px) / 2)); right: min(0px, calc((100% - 24px) / 2)); }
 .j-pill {
   position: absolute; height: 26px; min-width: 16px; padding: 0; border: 0; background: none; cursor: pointer;
   border-radius: var(--radius-pill); font: inherit; transition: transform 250ms var(--ease-out);
@@ -739,7 +740,20 @@ html:not(.js) .j-panel + .j-panel { margin-top: var(--space-2xl); }
 .contact-status { font-size: var(--text-sm); color: var(--close-ink-2); flex: 1 1 18rem; min-width: 0; }
 .contact-ok { color: var(--close-ok); font-weight: 600; transition: opacity 400ms var(--ease-out); }
 .contact-ok.fade { opacity: 0; }
-@media (max-width: 39.99rem) { .contact-status { flex-basis: 100%; } }
+@media (max-width: 39.99rem) {
+  .contact-status { flex-basis: 100%; }
+  /* phones: the name and the theme toggle on the first row, the four section links spread along a second row */
+  .nav-inner { flex-wrap: wrap; row-gap: 0; min-height: 64px; padding-top: var(--space-xs); }
+  .nav-inner::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .nav-links { display: contents; }
+  .nav .theme-toggle { order: 1; }
+  .nav-links a { order: 3; display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .nav-inner { column-gap: var(--space-md); }
+  .nav-mark { flex: 1; }
+  /* the taller bar: headings scrolled to stay clear of it */
+  html { scroll-padding-top: 128px; }
+  [id] { scroll-margin-top: 128px; }
+}
 .contact-bad { color: var(--close-err); }
 .contact-bad a { color: var(--close-ink); overflow-wrap: anywhere; }
 .foot { background: var(--close-bg); color: var(--close-ink-2); font-size: var(--text-sm); }
@@ -778,7 +792,6 @@ html:not(.js) .j-panel + .j-panel { margin-top: var(--space-2xl); }
   .wins { grid-template-columns: minmax(0, 1fr); }
   .close-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .nav-links { gap: var(--space-md); }
-  .nav-links a { display: none; }
   /* phones: five smaller tiles on a tighter oval */
   .tile { --size: 42px; left: var(--px); top: var(--py); }
   .tile.desk-only { display: none; }

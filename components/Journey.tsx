@@ -2,8 +2,8 @@
 
 // "Journey so far": a tab per part of the path (experience, leadership, education, certifications, highlights).
 // Desktop: a vertical rail of tabs beside the panel. Phones and tablets: one scrolling row of tabs above it.
-// One plum indicator slides to the chosen tab. All panels sit in one grid cell, the inactive ones hidden but still
-// taking space, so the box is always as tall as the tallest panel and nothing below moves when the tab changes.
+// One indicator slides to the chosen tab. Only the chosen panel is shown, at its own height; on a tab change the box
+// eases from the old height to the new one (300ms, instant under reduced motion), so there is no empty gap and no jump.
 // Without scripts (no html.js) every panel shows, one after another, under its own name.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { achievements, certifications, journeyTabs, timeline, writing } from "@/content/portfolio";
@@ -227,7 +227,33 @@ export default function Journey({ builtAt }: { builtAt: number }) {
     return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, [active]);
 
+  // the panel box: on a tab change it eases from the old panel's height to the new one's
+  const panels = useRef<HTMLDivElement>(null);
+  const fromH = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const el = panels.current, from = fromH.current;
+    fromH.current = null;
+    if (!el || from === null || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const to = el.offsetHeight; // the new panel's natural height, before anything is painted
+    if (Math.abs(to - from) < 1) return;
+    el.style.height = `${from}px`;
+    el.classList.add("sizing");
+    void el.offsetHeight; // commit the start height so the change below transitions
+    el.style.height = `${to}px`;
+    const done = (e?: TransitionEvent) => {
+      if (e && (e.target !== el || e.propertyName !== "height")) return;
+      el.style.height = "";
+      el.classList.remove("sizing");
+      el.removeEventListener("transitionend", done);
+      clearTimeout(t);
+    };
+    const t = window.setTimeout(done, 450); // in case transitionend never comes
+    el.addEventListener("transitionend", done);
+    return () => done(); // a new tab mid-way: the next run starts from the height on screen
+  }, [active]);
+
   const select = (id: TabId, focus = false) => {
+    if (id !== active && panels.current) fromH.current = panels.current.offsetHeight;
     setActive(id);
     const list = row.current;
     const el = list?.querySelector<HTMLButtonElement>(`#jtab-${id}`);
@@ -293,7 +319,7 @@ export default function Journey({ builtAt }: { builtAt: number }) {
           }));
         }}
       />
-      <div className="j-panels">
+      <div className="j-panels" ref={panels}>
         {tabs.map((t) => (
           <div
             key={t.id}

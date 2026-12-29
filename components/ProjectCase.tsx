@@ -55,7 +55,7 @@ export default function ProjectCase({ p }: { p: Project }) {
         </details>
         <div className="card-links">
           {isFilled(p.links.repo) && (
-            <a className="link card-repo" href={p.links.repo} target="_blank" rel="noreferrer">
+            <a className="link card-repo" href={p.links.repo} target="_blank" rel="noreferrer" aria-label={`View ${p.short ?? p.title} on GitHub`}>
               <SocialIcon name="github" />
               View on GitHub
             </a>
