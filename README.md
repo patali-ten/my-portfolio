@@ -2,7 +2,7 @@
 
 Personal portfolio of a final-year Data Science undergraduate: selected projects with their data, approach and results, a toolkit, a timeline, and a way to get in touch.
 
-**Live site:** LIVE_URL
+**Live site:** [https://patali-tennakoon.vercel.app/](https://patali-tennakoon.vercel.app/)
 
 ![Home page of the portfolio in dark mode](docs/screenshot.png)
 

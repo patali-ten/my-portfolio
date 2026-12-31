@@ -5,9 +5,11 @@ import "./globals.css";
 import { profile } from "@/content/portfolio";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://patali-tennakoon.vercel.app"),
+  alternates: { canonical: "/" },
   title: `${profile.name} - ${profile.role}`,
   description: profile.tagline,
-  openGraph: { title: `${profile.name} — ${profile.role}`, description: profile.tagline },
+  openGraph: { url: "/", title: `${profile.name} — ${profile.role}`, description: profile.tagline },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
