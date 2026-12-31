@@ -221,11 +221,11 @@ body::before {
   -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.04em;
 }
 .hero-hi { display: block; }
-/* thin caret after the name: five slow blinks, then it rests, visible (static under reduced motion) */
+/* thin caret after the name: blinks slowly for as long as the page is open (static under reduced motion) */
 .caret {
   display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.04em;
   border-radius: 1px; background: var(--accent-2);
-  animation: caret 1.1s steps(1, end) 5;
+  animation: caret 1.1s steps(1, end) infinite;
 }
 @keyframes caret { 50% { opacity: 0; } }
 .hero-tag {
