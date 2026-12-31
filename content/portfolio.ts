@@ -3,7 +3,7 @@
 //  Rule: never put a number here you can't defend in an interview.
 //  Anything still in [brackets] is a placeholder — replace or delete it.
 //  Links that still contain [brackets] are hidden on the site until you fill them in.
-//  Sources: public/resume.pdf and source/cv-notes.docx.
+//  Source: public/resume.pdf.
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
@@ -21,6 +21,13 @@ export const profile = {
     medium: "https://medium.com/@patalitennakoon",
   },
   resume: "/resume.pdf",
+};
+
+// how the site describes itself to search engines and link previews (LinkedIn, WhatsApp, X)
+export const site = {
+  url: "https://patali-tennakoon.vercel.app",
+  description: "Patali Tennakoon, Data Science undergraduate at SLIIT, Sri Lanka. Projects in machine learning, data engineering, BI and AI-powered applications.",
+  previewLine: "Data Science undergraduate · SLIIT", // the line under the name on the preview image
 };
 
 // the contact form's words. It sends through Web3Forms (key: NEXT_PUBLIC_WEB3FORMS_KEY in .env.local and on Vercel).
@@ -135,7 +142,7 @@ export const projects: Project[] = [
     id: "airbnb",
     title: "Airbnb Price-Category Classification (NYC)",
     short: "Airbnb pricing",
-    description: "Predicts whether an NYC Airbnb listing is Low, Medium or High priced from 58 listing features, with price kept out to avoid leakage. The final tuned Random Forest reached 0.83 macro F1; the score below is my tuned Decision Tree.",
+    description: "Predicts whether an NYC Airbnb listing is Low, Medium or High priced from 58 listing features, with price kept out to avoid leakage. A group project where each of us built and tuned our own model: mine was the Decision Tree. The team went with the Random Forest, which scored highest.",
     tags: ["ml"],
     approach: [
       "Led the EDA setup (shape, types, duplicates, missing values) and removed identifier, empty and price-leakage columns",

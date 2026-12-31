@@ -157,10 +157,14 @@
 }
 
 html { scroll-behavior: smooth; }
-[id] { scroll-margin-top: var(--space-3xl); }
-/* off-screen sections are laid out and painted only when they come near the viewport: a lighter first render on phones.
-   Not on #work (ScrollTrigger measures its cards) or #skills (its phone sheet is position: fixed, which containment would trap). */
-#path, #contact { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+/* jump targets: 32px clear of the sticky bar (--nav-h is its height, border included). A section lands with its heading
+   32px under the bar and its own top padding tucked behind it, so none of the previous section shows. */
+:root { --nav-h: 73px; }
+[id] { scroll-margin-top: calc(var(--nav-h) + 32px); }
+.section[id] { scroll-margin-top: calc(var(--nav-h) + 32px - var(--section-gap-s) - 1px); }
+/* the last section is at least one screen tall (less the footer, --foot-h), so its heading can reach the same spot */
+:root { --foot-h: 71px; }
+#contact { min-height: calc(100svh - (var(--nav-h) + 32px - var(--section-gap-s) - 1px) - var(--foot-h)); }
 body { transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out); }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 dl, dd, figure { margin: 0; }
@@ -374,7 +378,7 @@ body::before {
 html:not(.js) .card-shot { display: none; }
 /* before its card comes near, the empty box shows its paper colour, not the alt text */
 .card-shot:not([src]) { visibility: hidden; }
-.card-img { aspect-ratio: 16 / 10; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+.card-img { aspect-ratio: 16 / 10; overflow: hidden; /* keeps 16:10 when the picture loads: no shift */ background: var(--paper-2); border-bottom: 1px solid var(--line); }
 .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .card-img.contain { background: var(--chart-paper); }
 .card-img.contain img { object-fit: contain; object-position: center; padding: var(--space-md); }
@@ -757,9 +761,8 @@ html:not(.js) .j-panel + .j-panel { margin-top: var(--space-2xl); }
   .nav-links a { order: 3; display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
   .nav-inner { column-gap: var(--space-md); }
   .nav-mark { flex: 1; }
-  /* the taller bar: headings scrolled to stay clear of it */
-  html { scroll-padding-top: 128px; }
-  [id] { scroll-margin-top: 128px; }
+  /* the taller two-row bar */
+  :root { --nav-h: 97px; }
 }
 .contact-bad { color: var(--close-err); }
 .contact-bad a { color: var(--close-ink); overflow-wrap: anywhere; }

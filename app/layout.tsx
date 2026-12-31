@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import "@fontsource-variable/nunito/wght.css";
 import "@fontsource-variable/nunito/wght-italic.css";
 import "./globals.css";
-import { profile } from "@/content/portfolio";
+import { profile, site } from "@/content/portfolio";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://patali-tennakoon.vercel.app"),
+  metadataBase: new URL(site.url),
   alternates: { canonical: "/" },
   title: `${profile.name} - ${profile.role}`,
-  description: profile.tagline,
-  openGraph: { url: "/", title: `${profile.name} — ${profile.role}`, description: profile.tagline },
+  description: site.description,
+  openGraph: { type: "website", url: "/", title: `${profile.name} — ${profile.role}`, description: site.description },
+  twitter: { card: "summary_large_image", title: `${profile.name} — ${profile.role}`, description: site.description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
